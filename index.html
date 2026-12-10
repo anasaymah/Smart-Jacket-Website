@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safe Vest-IoT — فيست الأمان الذكي للعمّال</title>
+<meta name="description" content="Safe Vest-IoT: فيست أمان ذكي يراقب نبض العامل وحرارته والغازات والسقوط وموقعه، ويرسل تنبيهات فورية للمشرف.">
+<meta property="og:title" content="Safe Vest-IoT — الأمان. أصبح ذكيًا.">
+<meta property="og:description" content="فيست أمان ذكي للعمّال مع لوحة تحكم لحظية وتطبيق موبايل.">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;overflow-x:clip}
+*{box-sizing:border-box}
+a{text-decoration:none}a:hover{text-decoration:underline}
+input,select,textarea,button{font-family:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
+.tr{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(70px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes zoom{from{opacity:.25;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes heroin{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes lift{from{transform:translateY(90px) scale(.94)}to{transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.dr{stroke-dasharray:700;animation:draw 2.4s ease-out both}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-50px) scale(1.2)}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:orb 12s ease-in-out infinite;pointer-events:none}
+@keyframes shine{to{background-position:200% center}}
+.gt{background:linear-gradient(90deg,#FF8A3D,#FF4D6D,#7B61FF,#2997FF,#FF8A3D);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}.mq{display:flex;width:max-content;animation:marquee 40s linear infinite}
+@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.gb{background:linear-gradient(120deg,#F2711C,#FF4D6D,#7B61FF,#2997FF,#F2711C);background-size:300% 300%;animation:bgmove 12s ease infinite}
+.cardh{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.cardh:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 26px 60px rgba(242,113,28,.2)}
+.fl2{animation:float 5s ease-in-out infinite;animation-delay:-2.5s}.fl3{animation:float 7s ease-in-out infinite;animation-delay:-1s}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog{display:none}
+@keyframes tilt{from{opacity:.2;transform:perspective(1400px) rotateX(32deg) scale(.86) translateY(60px)}to{opacity:1;transform:none}}
+@keyframes heroexit{to{transform:scale(.9) translateY(40px);opacity:.5;filter:blur(4px)}}
+@keyframes zoomout{from{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes px{from{transform:translateY(-9%) scale(1.18)}to{transform:translateY(9%) scale(1.18)}}
+@keyframes fillx{to{background-position:0 0}}@keyframes fillr{to{background-position:100% 0}}
+@keyframes slidein{from{opacity:0;transform:translateX(var(--sx,-60px))}to{opacity:1;transform:none}}
+@keyframes phoneL{from{opacity:.2;transform:translateY(120px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes phoneR{from{opacity:.2;transform:translateY(200px) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.btn:hover{transform:scale(1.06);box-shadow:0 14px 34px rgba(0,113,227,.35)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg)}.btn:hover::after{animation:sweep .8s ease}
+.fill{background-image:linear-gradient(90deg,#F5F5F7 50%,#3A3A3C 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .fill{background-image:linear-gradient(270deg,#F5F5F7 50%,#3A3A3C 50%);background-position:0 0}
+[dir=rtl] .slide{--sx:60px}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}.eqb{transform-origin:50% 100%;animation:eq .9s ease-in-out infinite}
+@supports not (animation-timeline:view()){.rv,.zm,.tilt,.slide,.pl,.pr{opacity:0;transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s;filter:blur(8px)}
+.zm{transform:scale(.88)}.tilt{transform:perspective(1400px) rotateX(24deg) scale(.9)}.pl{transform:translateY(100px) rotate(-6deg)}.pr{transform:translateY(160px) rotate(6deg)}.slide{transform:translateX(var(--sx,-50px))}
+[data-in]{opacity:1!important;transform:none!important;filter:none!important}}
+.menubtn{display:none}.mpanel{display:none}
+@media (max-width:820px){#top .fl2,#top .fl3{zoom:.6}#top h1{font-size:46px!important;line-height:1.15!important}
+h2{font-size:34px!important;line-height:1.2!important}h3{font-size:21px!important}#top p{font-size:19px!important}
+section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
+.cardh,.fcard{padding:24px!important;min-height:0!important;border-radius:22px!important}
+.stg strong.gt{font-size:48px!important}.mlabel{display:none}
+[data-music]{height:48px!important;width:48px;padding:0!important;justify-content:center;bottom:16px!important;inset-inline-end:16px!important}
+.phones{gap:16px!important}.phones{flex-wrap:nowrap!important}.phones>div{zoom:.58}
+.phones>div:nth-child(2){margin-top:32px!important}.navlinks{display:none!important}.menubtn{display:flex!important}.mpanel{display:flex!important}.ordbtn{display:none!important}.hdr{flex-wrap:nowrap!important;padding:0 14px!important}}
+.mq2{display:flex;width:max-content;animation:marquee 46s linear infinite reverse}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.hi{animation:heroin 1.2s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}
+.fl{animation:float 6s ease-in-out infinite}
+.gl{animation:glow 3s ease-in-out infinite}
+@supports (animation-timeline:view()){
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.zm{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+.lf{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.tilt{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.hx{animation:heroexit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.zo{animation:zoomout linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.px{animation:px linear both;animation-timeline:view()}
+.fill{animation:fillx linear both;animation-timeline:view();animation-range:cover 15% cover 45%}
+[dir=rtl] .fill{animation-name:fillr}
+.slide{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.pl{animation:phoneL linear both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.stg>*:nth-child(3n+2){animation-range:entry 8% cover 34%}.stg>*:nth-child(3n){animation-range:entry 16% cover 40%}
+.prog{display:block;position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,#FF8A3D,#FF4D6D,#2997FF);z-index:20;animation:grow linear both;animation-timeline:scroll()}}
+@media (prefers-reduced-motion:reduce){.tilt,.hx,.zo,.px,.slide,.pl,.pr,.mq2,.gt,.gb,.mq,.orb,.fl2,.fl3,.dr,.hi,.rv,.zm,.lf,.fl,.gl{animation:none!important}.tr{transition:none}.fill{color:#F5F5F7;background:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div dir="{{dir}}" lang="{{lang}}" class="tr" style="overflow-x: clip; font-family: {{font}}; color: {{c.text}}; background: {{c.bg}}; line-height: 1.6">
+<div class="prog" aria-hidden="true"></div>
+<button type="button" data-music="1" onClick="{{toggleMusic}}" aria-label="{{musicAria}}" aria-pressed="{{music}}" style="position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 30; height: 52px; padding: 0 18px; border-radius: 980px; border: 1px solid {{c.glassLine}}; background: {{c.glass}}; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); color: {{c.text}}; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.18); font-size: 14px; font-weight: 600">
+<span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 18px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><span class="{{b.cls}}" style="width: 3px; height: 18px; border-radius: 2px; background: {{b.col}}; animation-delay: {{b.d}}; transform: scaleY({{b.s}})"></span></sc-for>
+</span>
+<span class="mlabel">{{musicLabel}}</span>
+</button>
+
+<!-- NAV -->
+<header class="tr" style="position: sticky; top: 0; z-index: 10; background: {{c.nav}}; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid {{c.line}}">
+<div style="max-width: 1024px; margin: 0 auto; padding: 0 22px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px" class="hdr">
+<a href="#top" dir="ltr" style="color: {{c.text}}; font-weight: 600; font-size: 17px; white-space: nowrap; display: flex; align-items: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2711C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="M8.5 12h2l1.5-3 2 6 1.5-3h2"/></svg>Safe Vest‑IoT</a>
+<nav class="navlinks" aria-label="{{t.navLabel}}" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px">
+<a href="#features" style="color: {{c.text}}">{{t.nFeatures}}</a>
+<a href="#dashboard" style="color: {{c.text}}">{{t.nDash}}</a>
+<a href="#specs" style="color: {{c.text}}">{{t.nSpecs}}</a>
+<a href="#why" style="color: {{c.text}}">{{t.nWhy}}</a>
+<a href="#faq" style="color: {{c.text}}">{{t.nFaq}}</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" onClick="{{toggleLang}}" aria-label="{{t.langAria}}" style="min-width: 44px; height: 32px; padding: 0 12px; border-radius: 980px; border: 1px solid {{c.line}}; background: transparent; color: {{c.text}}; font-size: 13px; font-weight: 600; cursor: pointer">{{t.langBtn}}</button>
+<button type="button" onClick="{{toggleDark}}" aria-label="{{t.themeAria}}" style="width: 44px; height: 32px; border-radius: 980px; border: 1px solid {{c.line}}; background: transparent; color: {{c.text}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></sc-if>
+</button>
+<button type="button" class="menubtn" onClick="{{toggleMenu}}" aria-label="{{t.menuAria}}" aria-expanded="{{menuOpen}}" style="width: 44px; height: 32px; border-radius: 980px; border: 1px solid {{c.line}}; background: transparent; color: {{c.text}}; cursor: pointer; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{menuIcon}}"/></svg></button>
+<a href="#contact" class="btn ordbtn" style="background: #0071E3; color: #FFFFFF; font-size: 13px; padding: 6px 16px; border-radius: 980px; min-height: 32px; display: flex; align-items: center; text-decoration: none">{{t.nOrder}}</a>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="mpanel" aria-label="{{t.navLabel}}" style="flex-direction: column; padding: 8px 22px 22px; border-top: 1px solid {{c.line}}">
+<sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="6"><a href="{{mi.h}}" onClick="{{closeMenu}}" style="color: {{c.text}}; font-size: 22px; font-weight: 600; padding: 12px 0; border-bottom: 1px solid {{c.line}}; text-decoration: none">{{mi.l}}</a></sc-for>
+<a href="#contact" onClick="{{closeMenu}}" class="btn" style="margin-top: 18px; background: #0071E3; color: #FFFFFF; border-radius: 980px; min-height: 48px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none">{{t.nOrder}}</a>
+</nav>
+</sc-if>
+</header>
+
+<!-- HERO -->
+<section id="top" class="tr" style="position: relative; background: {{c.alt}}; padding: 72px 22px 0; text-align: center; overflow: hidden">
+<span class="orb" style="width: 520px; height: 520px; top: -160px; inset-inline-end: -120px; background: rgba(255,138,61,0.45)"></span>
+<span class="orb" style="width: 460px; height: 460px; top: 260px; inset-inline-start: -160px; background: rgba(41,151,255,0.35); animation-delay: -4s"></span>
+<span class="orb" style="width: 380px; height: 380px; bottom: -120px; inset-inline-end: 20%; background: rgba(255,77,109,0.3); animation-delay: -8s"></span>
+<div style="position: relative; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<span class="hi" style="color: {{c.accent}}; font-size: 19px; font-weight: 600">{{t.heroNew}}</span>
+<h1 class="hi d1" style="margin: 0; font-size: 84px; line-height: 1.1; font-weight: 700; letter-spacing: {{track}}">{{t.heroT1}} <span class="gt">{{t.heroT2}}</span></h1>
+<p class="hi d2" style="margin: 0; font-size: 24px; max-width: 720px; color: {{c.text}}">{{t.heroSub}}</p>
+<div class="hi d3" style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: center; margin-top: 10px; font-size: 19px">
+<a href="#contact" class="btn" style="background: #0071E3; color: #FFFFFF; padding: 12px 26px; border-radius: 980px; min-height: 48px; display: flex; align-items: center; text-decoration: none">{{t.heroCta}}</a>
+<a href="#features" style="color: {{c.link}}">{{t.heroMore}}</a>
+</div>
+</div>
+<div class="hi d4" style="position: relative; max-width: 1200px; margin: 28px auto 0">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="3"><div class="{{ch.cls}}" style="position: absolute; {{ch.pos}}; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 18px; background: {{c.glass}}; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid {{c.glassLine}}; box-shadow: 0 16px 40px rgba(0,0,0,0.12); text-align: start"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{ch.tint}}; color: {{ch.color}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ch.icon}}"/></svg></span><div style="display: flex; flex-direction: column; line-height: 1.25"><strong dir="ltr" style="font-size: 17px; text-align: start">{{ch.v}}</strong><span style="font-size: 12px; color: {{c.muted}}">{{ch.l}}</span></div></div></sc-for>
+<div class="fl">
+<img class="hx" src="assets/hero.jpg" alt="{{t.altHero}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px 28px 0 0; display: block">
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div aria-hidden="true" style="background: #000000; color: #F5F5F7; overflow: hidden; padding: 22px 0; border-top: 1px solid #1C1C1E; border-bottom: 1px solid #1C1C1E" dir="ltr">
+<div class="mq"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 26px; font-weight: 600; white-space: nowrap"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
+<div class="mq2" style="margin-top: 14px; opacity: .55"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 18px; font-weight: 500; white-space: nowrap; color: #A1A1A6"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
+</div>
+
+<!-- STATEMENT (black) -->
+<section style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+<h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; text-align: center; letter-spacing: {{track}}"><span class="fill">{{t.stA}}</span><br><span class="gt">{{t.stB}}</span></h2>
+<div class="zm" style="position: relative; border-radius: 28px; overflow: hidden">
+<img class="zo" src="assets/closeup.jpg" alt="{{t.altClose}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<div class="gl" style="position: absolute; bottom: 7%; left: 50%; width: 30%; height: 18%; transform: translateX(-50%); border-radius: 999px; background: rgba(48,209,224,0.18); filter: blur(40px); pointer-events: none"></div>
+</div>
+<div class="stg" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 40px; text-align: center">
+<sc-for list="{{t.stats}}" as="s" hint-placeholder-count="3">
+<div class="rv" style="display: flex; flex-direction: column; gap: 6px"><strong class="gt" style="font-size: 64px; font-weight: 700; line-height: 1.2">{{s.n}}</strong><span style="font-size: 17px; color: #A1A1A6">{{s.l}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="tr" style="background: {{c.alt}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.fA}}<br><span class="gt">{{t.fB}}</span></h2>
+<div class="stg" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{feats}}" as="f" hint-placeholder-count="9">
+<div class="rv"><div class="cardh tr" style="height: 100%; background: {{c.card}}; border: 1px solid {{c.cardLine}}; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 12px; min-height: 250px">
+<span style="width: 60px; height: 60px; border-radius: 18px; background: {{f.tint}}; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="{{f.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"/></svg></span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">{{f.t}}</h3>
+<p style="margin: 0; font-size: 17px; color: {{c.muted}}">{{f.d}}</p>
+</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FIELD -->
+<section class="tr" style="background: {{c.bg}}; padding: 120px 22px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; text-align: center; align-items: center">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.fieldA}}<br><span style="color: {{c.muted}}">{{t.fieldB}}</span></h2>
+<p class="rv" style="margin: 0; font-size: 21px; color: {{c.muted}}; max-width: 680px">{{t.fieldP}}</p>
+<div class="zm" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden"><img class="px" src="assets/worker.jpg" alt="{{t.altWorker}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+</section>
+
+<!-- DASHBOARD (black) -->
+<section id="dashboard" style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; text-align: center">
+<span class="rv" style="color: #FF8A3D; font-size: 19px; font-weight: 600">{{t.dEyebrow}}</span>
+<h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.dA}}<br><span class="gt">{{t.dB}}</span></h2>
+<p class="rv" style="margin: 0; font-size: 21px; color: #A1A1A6; max-width: 700px">{{t.dP}}</p>
+<a class="rv" href="{{dashboardUrl}}" target="_blank" rel="noopener" style="color: #2997FF; font-size: 21px">{{t.dLink}}</a>
+<div class="tilt" dir="{{dir}}" style="width: 100%; background: #0B0B0C; border: 1px solid #2C2C2E; border-radius: 24px; padding: 14px; text-align: start; font-size: 13px; color: #F5F5F7; box-shadow: 0 40px 120px rgba(255,138,61,0.12)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 14px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span></div>
+<span style="color: #A1A1A6; font-size: 12px">{{t.db.title}}</span>
+<span style="display: flex; align-items: center; gap: 6px; color: #30D158; font-size: 12px; font-weight: 600"><span class="gl" style="width: 8px; height: 8px; border-radius: 50%; background: #30D158"></span>{{t.db.live}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 0 1 170px; background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 600; font-size: 14px; margin-bottom: 8px" dir="ltr">Safe Vest‑IoT</span>
+<sc-for list="{{t.db.nav}}" as="n" hint-placeholder-count="5"><span style="padding: 8px 10px; border-radius: 10px; color: {{n.c}}; background: {{n.bg}}">{{n.l}}</span></sc-for>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #161618; border-radius: 16px; padding: 14px 18px">
+<div style="display: flex; flex-direction: column"><strong style="font-size: 18px">{{t.db.worker}}</strong><span style="color: #A1A1A6; font-size: 12px">{{t.db.site}}</span></div>
+<span style="background: rgba(48,209,88,0.15); color: #30D158; padding: 5px 14px; border-radius: 980px; font-weight: 600; font-size: 12px">{{t.db.safe}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{t.db.metrics}}" as="m" hint-placeholder-count="4">
+<div style="background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="color: #A1A1A6; font-size: 12px">{{m.l}}</span>
+<div dir="ltr" style="display: flex; align-items: baseline; gap: 4px; justify-content: flex-end"><strong style="font-size: 30px; font-weight: 700; color: {{m.c}}">{{m.v}}</strong><span style="color: #A1A1A6; font-size: 12px">{{m.u}}</span></div>
+<span style="align-self: flex-start; background: rgba(48,209,88,0.15); color: #30D158; padding: 2px 10px; border-radius: 980px; font-size: 11px">{{t.db.normal}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 2 1 300px; min-width: 0; background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600">{{t.db.trend}}</span><span style="color: #A1A1A6; font-size: 11px">{{t.db.trendSub}}</span>
+<svg viewBox="0 0 300 110" preserveAspectRatio="none" style="width: 100%; height: 150px" aria-hidden="true"><defs><linearGradient id="hrfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity="0.35"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L20 62 L35 66 L50 48 L65 58 L80 52 L95 60 L110 40 L125 50 L140 46 L155 62 L170 55 L185 42 L200 50 L215 36 L230 48 L245 44 L260 56 L275 46 L300 50 L300 110 L0 110 Z" fill="url(#hrfill)"/><path class="dr" d="M0 70 L20 62 L35 66 L50 48 L65 58 L80 52 L95 60 L110 40 L125 50 L140 46 L155 62 L170 55 L185 42 L200 50 L215 36 L230 48 L245 44 L260 56 L275 46 L300 50" fill="none" stroke="#FF8A3D" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<div style="flex: 1 1 200px; min-width: 0; background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600">{{t.db.loc}}</span>
+<div style="position: relative; flex: 1; min-height: 150px; border-radius: 12px; background-color: #0F1A24; background-image: linear-gradient(rgba(10,132,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(10,132,255,0.12) 1px, transparent 1px); background-size: 22px 22px; overflow: hidden">
+<svg viewBox="0 0 200 150" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M-10 120 C 50 100, 70 60, 120 70 S 180 30, 220 20" fill="none" stroke="#2C4A63" stroke-width="10"/></svg>
+<span class="gl" style="position: absolute; top: 40%; left: 52%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255,138,61,0.3)"></span>
+<span style="position: absolute; top: 40%; left: 52%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #FF8A3D; border: 2px solid #FFFFFF"></span>
+</div>
+<span style="color: #A1A1A6; font-size: 11px">{{t.db.zone}}</span>
+</div>
+<div style="flex: 1 1 200px; min-width: 0; background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600">{{t.db.alertsT}}</span>
+<sc-for list="{{t.db.alerts}}" as="a" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; background: {{a.c}}"></span><div style="display: flex; flex-direction: column"><span style="font-size: 12px">{{a.t}}</span><span dir="ltr" style="color: #6E6E73; font-size: 11px; text-align: start">{{a.time}}</span></div></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+<div style="color: #6E6E73; font-size: 11px; text-align: center; padding-top: 10px">{{t.db.sample}}</div>
+</div>
+</div>
+</section>
+
+<!-- APP -->
+<section class="tr" style="background: {{c.alt}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<span class="rv" style="color: {{c.accent}}; font-size: 19px; font-weight: 600">{{t.aEyebrow}}</span>
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.aA}}<br><span style="color: {{c.muted}}">{{t.aB}}</span></h2>
+<p class="rv" style="margin: 0; font-size: 19px; color: {{c.muted}}">{{t.aP}}</p>
+</div>
+<div class="phones" style="flex: 1 1 600px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px; justify-content: center">
+<div class="pl" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 12px; font-weight: 600"><span dir="ltr">9:41</span><span style="width: 84px; height: 24px; border-radius: 20px; background: #000"></span><span dir="ltr" style="display: flex; gap: 3px; align-items: center"><span style="width: 18px; height: 9px; border: 1.5px solid {{c.text}}; border-radius: 3px; padding: 1px; display: flex"><span style="width: 80%; background: {{c.text}}; border-radius: 1px"></span></span></span></div>
+<div style="flex: 1; min-height: 0; padding: 8px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; flex-direction: column"><span style="color: {{c.muted}}; font-size: 11px">{{t.ap.hello}}</span><strong style="font-size: 17px">{{t.ap.worker}}</strong></div><span style="width: 34px; height: 34px; border-radius: 50%; background: #F2711C; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">W</span></div>
+<div style="background: rgba(48,209,88,0.14); border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center"><div style="display: flex; flex-direction: column"><strong style="color: #1F9D4A">{{t.ap.connected}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{t.ap.lastRead}}</span></div><span dir="ltr" style="font-weight: 700; color: #1F9D4A">88%</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{t.ap.metrics}}" as="m" hint-placeholder-count="4"><div style="background: {{c.card}}; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="color: {{c.muted}}; font-size: 10px">{{m.l}}</span><div dir="ltr" style="display: flex; align-items: baseline; gap: 3px; justify-content: flex-end"><strong style="font-size: 22px; color: {{m.c}}">{{m.v}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{m.u}}</span></div><span style="align-self: flex-start; background: rgba(48,209,88,0.14); color: #1F9D4A; border-radius: 980px; padding: 1px 8px; font-size: 9px">{{t.ap.normal}}</span></div></sc-for>
+</div>
+<div style="background: rgba(255,69,58,0.12); border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="display: flex; flex-direction: column"><strong style="color: #E5383B">{{t.ap.sosT}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{t.ap.sosD}}</span></div><span style="width: 42px; height: 42px; border-radius: 50%; border: 3px solid #FF453A; color: #FF453A; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; flex: none">SOS</span></div>
+<div style="background: {{c.card}}; border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 50%; background: rgba(10,132,255,0.15); color: #0A84FF; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg></span><div style="display: flex; flex-direction: column; min-width: 0"><strong style="font-size: 11px">{{t.ap.msgFrom}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{t.ap.msgPrev}}</span></div></div>
+</div>
+<div style="display: flex; justify-content: space-around; padding: 8px 8px 16px; border-top: 1px solid {{c.line}}; background: {{c.card}}; font-size: 10px">
+<sc-for list="{{tabsHome}}" as="b" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: {{b.c}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.i}}"/></svg>{{b.l}}</span></sc-for>
+</div>
+</div>
+<div class="pr" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25); margin-top: 56px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 12px; font-weight: 600"><span dir="ltr">9:41</span><span style="width: 84px; height: 24px; border-radius: 20px; background: #000"></span><span dir="ltr" style="display: flex; gap: 3px; align-items: center"><span style="width: 18px; height: 9px; border: 1.5px solid {{c.text}}; border-radius: 3px; padding: 1px; display: flex"><span style="width: 80%; background: {{c.text}}; border-radius: 1px"></span></span></span></div>
+<div style="flex: 1; min-height: 0; padding: 8px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px">
+<div style="display: flex; background: {{c.card}}; border-radius: 980px; padding: 3px; font-size: 11px"><span style="flex: 1; text-align: center; padding: 5px; border-radius: 980px; background: #FF453A; color: #fff; font-weight: 600">{{t.ap.tabSos}}</span><span style="flex: 1; text-align: center; padding: 5px; color: {{c.muted}}">{{t.ap.tabMsg}}</span></div>
+<div style="background: rgba(255,69,58,0.1); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center"><span class="gl" style="position: absolute; inset: 0; border-radius: 50%; background: rgba(255,69,58,0.22)"></span><span style="position: relative; width: 74px; height: 74px; border-radius: 50%; background: #FF453A; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center">SOS</span></div>
+<strong style="color: #E5383B">{{t.ap.hold}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{t.ap.holdD}}</span>
+</div>
+<span style="color: {{c.muted}}; font-size: 10px; font-weight: 600">{{t.ap.chatWith}}</span>
+<sc-for list="{{t.ap.chat}}" as="m" hint-placeholder-count="3"><div style="align-self: {{m.side}}; max-width: 85%; background: {{m.bg}}; color: {{m.fg}}; border-radius: 16px; padding: 7px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px">{{m.t}}</span><span dir="ltr" style="font-size: 9px; opacity: .7">{{m.time}}</span></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{t.ap.quick}}" as="q" hint-placeholder-count="3"><span style="border: 1px solid {{c.line}}; border-radius: 980px; padding: 3px 9px; font-size: 10px">{{q}}</span></sc-for></div>
+<div style="display: flex; gap: 6px; align-items: center; background: {{c.card}}; border-radius: 980px; padding: 6px 6px 6px 12px"><span style="flex: 1; color: {{c.muted}}; font-size: 11px">{{t.ap.type}}</span><span style="width: 26px; height: 26px; border-radius: 50%; background: #0A84FF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+</div>
+<div style="display: flex; justify-content: space-around; padding: 8px 8px 16px; border-top: 1px solid {{c.line}}; background: {{c.card}}; font-size: 10px">
+<sc-for list="{{tabsSos}}" as="b" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: {{b.c}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.i}}"/></svg>{{b.l}}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW -->
+<section class="tr" style="background: {{c.bg}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; text-align: center; letter-spacing: {{track}}">{{t.hA}}<br><span style="color: {{c.muted}}">{{t.hB}}</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 36px">
+<sc-for list="{{t.steps}}" as="s" hint-placeholder-count="4">
+<div class="rv tr" style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid {{c.line}}; padding-top: 22px"><span style="font-size: 15px; color: {{c.accent}}; font-weight: 600">0{{s.n}}</span><h3 style="margin: 0; font-size: 22px; font-weight: 700">{{s.t}}</h3><p style="margin: 0; font-size: 17px; color: {{c.muted}}">{{s.d}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="tr" style="background: {{c.alt}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.sA}}<br><span style="color: {{c.muted}}">{{t.sB}}</span></h2>
+<div class="zm" style="border-radius: 28px; overflow: hidden"><img class="zo" src="assets/exploded.jpg" alt="{{t.altExploded}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 48px">
+<sc-for list="{{t.specs}}" as="r" hint-placeholder-count="12">
+<div class="slide tr" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid {{c.line}}; font-size: 17px"><span style="color: {{c.muted}}">{{r.k}}</span><strong style="font-weight: 600">{{r.v}}</strong></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="tr" style="background: {{c.bg}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.wA}}</h2>
+<div class="stg" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{t.why}}" as="w" hint-placeholder-count="6">
+<div class="rv tr cardh" style="background: {{c.card2}}; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 24px; font-weight: 700">{{w.t}}</h3><p style="margin: 0; font-size: 17px; color: {{c.muted}}">{{w.d}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- INDUSTRIES -->
+<section style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; align-items: center; text-align: center">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.iA}}</h2>
+<p class="rv" style="margin: 0; font-size: 21px; color: #A1A1A6; max-width: 640px">{{t.iP}}</p>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 17px">
+<sc-for list="{{t.inds}}" as="i" hint-placeholder-count="6"><span style="border: 1px solid #424245; padding: 10px 22px; border-radius: 980px">{{i}}</span></sc-for>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="tr" style="background: {{c.bg}}; padding: 120px 22px">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.qA}}</h2>
+<div class="tr" style="display: flex; flex-direction: column; border-bottom: 1px solid {{c.line}}">
+<sc-for list="{{t.faq}}" as="q" hint-placeholder-count="4">
+<div class="rv tr" style="border-top: 1px solid {{c.line}}; padding: 24px 0"><h3 style="margin: 0; font-size: 21px; font-weight: 600">{{q.q}}</h3><p style="margin: 8px 0 0; font-size: 17px; color: {{c.muted}}">{{q.a}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="gb" style="color: #FFFFFF; padding: 110px 22px; text-align: center">
+<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<h2 class="rv" style="margin: 0; font-size: 64px; line-height: 1.1; font-weight: 700; letter-spacing: {{track}}">{{t.ctaA}}</h2>
+<p class="rv" style="margin: 0; font-size: 22px; color: rgba(255,255,255,0.9); max-width: 640px">{{t.ctaB}}</p>
+<a class="rv btn" href="#contact" style="background: #FFFFFF; color: #1D1D1F; padding: 14px 30px; border-radius: 980px; font-size: 19px; font-weight: 600; min-height: 52px; display: flex; align-items: center; text-decoration: none; box-shadow: 0 16px 40px rgba(0,0,0,0.2)">{{t.ctaBtn}}</a>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="tr" style="background: {{c.alt}}; padding: 120px 22px">
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.cA}}</h2>
+<p class="rv" style="margin: 0; font-size: 19px; color: {{c.muted}}">{{t.cP}}</p>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 12px">
+<span style="font-size: 14px; color: {{c.muted}}">{{t.cEmail}}</span>
+<a href="mailto:1221620@horus.edu.eg" dir="ltr" style="font-size: 21px; color: {{c.link}}; align-self: flex-start">1221620@horus.edu.eg</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: {{c.muted}}">{{t.cDash}}</span>
+<a href="{{dashboardUrl}}" target="_blank" rel="noopener" style="font-size: 19px; color: {{c.link}}">{{t.cDashLink}}</a>
+</div>
+</div>
+<div class="rv tr fcard" style="flex: 1 1 520px; min-width: 0; background: {{c.card}}; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fCompany}}<input type="text" value="{{company}}" onChange="{{setCompany}}" style="height: 48px; border: 1px solid {{c.line}}; border-radius: 12px; padding: 0 14px; font-size: 17px; color: {{c.text}}; background: {{c.input}}"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fName}}<input type="text" value="{{name}}" onChange="{{setName}}" style="height: 48px; border: 1px solid {{c.line}}; border-radius: 12px; padding: 0 14px; font-size: 17px; color: {{c.text}}; background: {{c.input}}"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fPhone}}<input type="tel" dir="ltr" value="{{phone}}" onChange="{{setPhone}}" style="height: 48px; border: 1px solid {{c.line}}; border-radius: 12px; padding: 0 14px; font-size: 17px; color: {{c.text}}; background: {{c.input}}"></label>
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fWorkers}}<input type="number" min="1" value="{{workers}}" onChange="{{setWorkers}}" style="height: 48px; border: 1px solid {{c.line}}; border-radius: 12px; padding: 0 14px; font-size: 17px; color: {{c.text}}; background: {{c.input}}"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fIndustry}}<select value="{{industry}}" onChange="{{setIndustry}}" style="height: 48px; border: 1px solid {{c.line}}; border-radius: 12px; padding: 0 12px; font-size: 17px; color: {{c.text}}; background: {{c.input}}" data-options="indOpts"></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: {{c.muted}}">{{t.fMessage}}<textarea rows="4" value="{{message}}" onChange="{{setMessage}}" style="border: 1px solid {{c.line}}; border-radius: 12px; padding: 12px 14px; font-size: 17px; color: {{c.text}}; background: {{c.input}}; resize: vertical"></textarea></label>
+<button type="button" onClick="{{submitForm}}" class="btn" style="border: 0; cursor: pointer; background: #0071E3; color: #FFFFFF; border-radius: 980px; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>{{sendLabel}}</button>
+<span role="status" style="font-size: 14px; font-weight: 600; text-align: center; color: {{formColor}}">{{formStatus}}</span>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="tr" style="background: {{c.alt}}; border-top: 1px solid {{c.line}}">
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: {{c.muted}}">
+<span>{{t.foot1}}</span>
+<span>{{t.foot2}}</span>
+</div>
+</footer>
+
+</div>
+</template>
+<script>
+
+const FORM = ['company', 'name', 'phone', 'workers', 'industry', 'message'];
+let scheduled = false;
+function scheduleRender() { if (!scheduled) { scheduled = true; requestAnimationFrame(() => { scheduled = false; render(); }); } }
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) { const keys = Object.keys(o); Object.assign(this.state, o); if (keys.every((k) => FORM.includes(k))) return; scheduleRender(); }
+  forceUpdate() { scheduleRender(); }
+}
+
+
+const ICONS = {
+  heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z',
+  temp: 'M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z',
+  gas: 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',
+  fall: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  pin: 'M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
+  sos: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+  card: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM2 10h20M6 15h4',
+  radar: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 12l6-6',
+  gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0'
+};
+const FEAT_META = [['heart','#E5383B'],['temp','#F2711C'],['gas','#2D9C5A'],['fall','#0A84FF'],['pin','#8E5BE8'],['sos','#E5383B'],['card','#8E8E93'],['radar','#0A84FF'],['gauge','#8E8E93']];
+const T = {
+  ar: {
+    ap: { hello: 'أهلاً بك', worker: 'العامل W‑014', connected: 'الجاكت متصل', lastRead: 'آخر قراءة منذ ثوانٍ', normal: 'طبيعي',
+      metrics: [{ l: 'نبض القلب', v: '78', u: 'bpm', c: '#E5383B' }, { l: 'درجة الحرارة', v: '36.8', u: '°C', c: '#F2711C' }, { l: 'كشف السقوط', v: 'لا', u: '', c: '#0A84FF' }, { l: 'مستوى الغاز', v: '120', u: 'ppm', c: '#1F9D4A' }],
+      sosT: 'زر الطوارئ', sosD: 'اضغط مطولاً لإرسال استغاثة', msgFrom: 'رسالة من المشرف', msgPrev: 'ارتفاع الغاز في المنطقة B، ابتعد عنها',
+      tabSos: 'طوارئ SOS', tabMsg: 'الرسائل', hold: 'اضغط مطولاً 3 ثوانٍ', holdD: 'سيصل للمشرف تنبيه فوري بموقعك GPS', chatWith: 'المحادثة مع المشرف',
+      chat: [{ t: 'تنبيه: ارتفاع الغاز في المنطقة B، ابتعد فورًا', time: '10:38', side: 'flex-start', bg: 'rgba(242,113,28,0.15)', fg: 'inherit' }, { t: 'وصلت، أنا في الممر الشرقي', time: '10:39', side: 'flex-end', bg: '#0A84FF', fg: '#FFFFFF' }, { t: 'تمام، فريق السلامة في الطريق', time: '10:40', side: 'flex-start', bg: 'rgba(142,142,147,0.18)', fg: 'inherit' }],
+      quick: ['أنا بخير', 'محتاج مساعدة', 'تم'], type: 'اكتب رسالة للمشرف…' },
+        db: { title: 'لوحة المشرف', live: 'مباشر', nav: [{ l: 'نظرة عامة', c: '#FFFFFF', bg: '#2C2C2E' }, { l: 'العمّال', c: '#A1A1A6', bg: 'transparent' }, { l: 'التنبيهات', c: '#A1A1A6', bg: 'transparent' }, { l: 'الخريطة', c: '#A1A1A6', bg: 'transparent' }, { l: 'التقارير', c: '#A1A1A6', bg: 'transparent' }], worker: 'العامل W‑014', site: 'المنطقة B · آخر تحديث الآن', safe: 'آمن', normal: 'طبيعي',
+      metrics: [{ l: 'نبض القلب', v: '78', u: 'bpm', c: '#FF6B6B' }, { l: 'الأكسجين', v: '98', u: '%', c: '#64D2FF' }, { l: 'حرارة الجسم', v: '36.8', u: '°C', c: '#FF8A3D' }, { l: 'جودة الهواء', v: '120', u: 'ppm', c: '#30D158' }],
+      trend: 'منحنى النبض', trendSub: 'آخر 60 ثانية', loc: 'موقع العامل', zone: 'المنطقة B · البوابة 3', alertsT: 'التنبيهات والرسائل',
+      alerts: [{ t: 'طلب استغاثة SOS', time: '10:42', c: '#FF453A' }, { t: 'رسالة للعامل', time: '10:43', c: '#0A84FF' }, { t: 'مستوى الغاز طبيعي', time: '10:40', c: '#30D158' }, { t: 'تسجيل دخول RFID', time: '08:02', c: '#8E8E93' }],
+      sample: 'واجهة توضيحية بقيم تجريبية' },
+        navLabel: 'القائمة الرئيسية', menuAria: 'فتح القائمة', nFeatures: 'المميزات', nDash: 'لوحة التحكم', nSpecs: 'المواصفات', nWhy: 'للشركات', nFaq: 'الأسئلة', nOrder: 'اطلب الآن',
+    langBtn: 'EN', langAria: 'Switch to English', themeAria: 'تبديل الوضع الليلي',
+    heroNew: 'جديد', heroTitle: 'الأمان. أصبح ذكيًا.', heroT1: 'الأمان.', introSub: 'الأمان. أصبح ذكيًا.', introEnter: 'ادخل الموقع مع الموسيقى', introMuted: 'ادخل بدون صوت', mOn: 'إيقاف الموسيقى', mOff: 'تشغيل الموسيقى', mAriaOn: 'إيقاف الموسيقى', mAriaOff: 'تشغيل الموسيقى', heroT2: 'أصبح ذكيًا.', ctaA: 'احمِ فريقك من اليوم.', ctaB: 'جرّب Safe Vest‑IoT في موقعك، ودع كل مشرف يرى ما لم يكن يراه من قبل.', ctaBtn: 'اطلب عرضًا الآن', chips: [['78', 'نبض القلب · bpm'], ['36.8°', 'حرارة الجسم'], ['GPS', 'الموقع مُفعّل']], marq: ['مراقبة النبض', 'كشف الغازات', 'اكتشاف السقوط', 'تتبع GPS', 'استغاثة SOS', 'تنبيهات لحظية'], heroSub: 'فيست يرتديه العامل، ويُطلع المشرف على حالته لحظة بلحظة.', heroCta: 'اطلب عرضًا لشركتك', heroMore: 'اعرف المزيد ‹',
+    stA: 'يراقب كل نبضة.', stB: 'ينبّه قبل أن يقع الخطر.',
+    stats: [{ n: '9', l: 'حساسات ووحدات في فيست واحد' }, { n: 'لحظي', l: 'تحديث مباشر على لوحة المشرف' }, { n: 'SOS', l: 'استغاثة بلمسة من تطبيق العامل' }],
+    fA: 'كل ما يحتاجه المشرف.', fB: 'في فيست واحد.',
+    feats: [
+      ['النبض والأكسجين', 'قياس مستمر لنبض القلب ونسبة الأكسجين في الدم، مع تنبيه فوري عند أي قراءة غير طبيعية.'],
+      ['حرارة الجسم', 'يرصد بوادر الإجهاد الحراري مبكرًا في بيئات العمل الحارة.'],
+      ['كشف الغازات', 'يقيس جودة الهواء حول العامل وينبّه عند ارتفاع الغازات الضارة.'],
+      ['اكتشاف السقوط', 'يميّز السقوط المفاجئ تلقائيًا ويبلّغ المشرف دون أن يضغط العامل أي زر.'],
+      ['موقع العامل GPS', 'مكان كل عامل على الخريطة، للوصول إليه بسرعة وقت الطوارئ.'],
+      ['استغاثة SOS ورسائل', 'زر استغاثة في تطبيق العامل، ورسائل مباشرة بين العامل والمشرف.'],
+      ['تعريف بكارت RFID', 'يربط كل فيست بالعامل الذي يرتديه ويسجل الحضور.'],
+      ['تحذير من العوائق', 'حساس مسافة ينبّه العامل عند الاقتراب الشديد من جسم أو عائق.'],
+      ['الضغط والارتفاع', 'قياس الضغط الجوي والارتفاع لمعرفة طبيعة المكان الذي يعمل فيه العامل.']
+    ],
+    fieldA: 'صُمم للموقع.', fieldB: 'لا للمكتب.', fieldP: 'خفيف ومريح ليرتديه العامل طوال الوردية، ويعمل ببطارية ليثيوم قابلة للشحن.',
+    dEyebrow: 'لوحة التحكم', dA: 'فريقك كله.', dB: 'على شاشة واحدة.', dP: 'قراءات كل عامل تتحدث مباشرة، مع تنبيهات ملونة حسب الخطورة، وموقعه على الخريطة، وسجل محفوظ للرجوع إليه.', dLink: 'افتح لوحة التحكم المباشرة ‹',
+    aEyebrow: 'تطبيق العامل', aA: 'النجدة.', aB: 'على بُعد لمسة.', aP: 'يرى العامل قراءاته على موبايله، ويضغط زر SOS لثلاث ثوانٍ فيصل للمشرف تنبيه فوري بمكانه، مع رسائل مباشرة بينهما.',
+    hA: 'من جسم العامل إلى شاشة المشرف.', hB: 'في ثوانٍ.',
+    steps: [{ n: 1, t: 'الحساسات تقيس', d: 'النبض والحرارة والغاز والحركة والموقع، باستمرار.' }, { n: 2, t: 'ESP32 يرسل', d: 'وحدة التحكم تجمع القراءات وترسلها عبر الواي فاي.' }, { n: 3, t: 'السحابة تحفظ', d: 'قاعدة Firebase اللحظية تستقبل البيانات وتقارنها بحدود الأمان.' }, { n: 4, t: 'المشرف يتصرف', d: 'تنبيه فوري على لوحة التحكم والتطبيق، بمكان العامل وحالته.' }],
+    sA: 'من الداخل.', sB: 'هندسة دقيقة في مساحة صغيرة.',
+    specs: [['وحدة التحكم', 'ESP32 · Wi‑Fi'], ['النبض والأكسجين', 'MAX30102'], ['حرارة الجسم', 'MAX30205'], ['الغازات وجودة الهواء', 'MQ‑135'], ['الحركة والسقوط', 'MPU‑6050'], ['الموقع', 'NEO‑6M GPS'], ['الضغط والارتفاع', 'BMP280'], ['المسافة والعوائق', 'HC‑SR04'], ['تعريف العامل', 'MFRC522 RFID'], ['البطارية', 'LiPo 1500 mAh · 3.7 V'], ['السحابة', 'Firebase Realtime DB'], ['التطبيقات', 'لوحة ويب + تطبيق موبايل']],
+    wA: 'لماذا تختاره شركتك؟',
+    why: [{ t: 'استجابة أسرع', d: 'التنبيه يصل لحظة الخطر مع مكان العامل، فتبدأ المساعدة فورًا.' }, { t: 'وقاية قبل الحادث', d: 'رصد الإجهاد والغاز مبكرًا يتيح إبعاد العامل عن الخطر قبل أن يتطور.' }, { t: 'سجلات موثّقة', d: 'القراءات والتنبيهات محفوظة لدعم تقارير السلامة المهنية والمراجعة.' }, { t: 'توقف وخسائر أقل', d: 'حوادث أقل تعني توقفًا أقل في العمل وتكاليف أقل.' }, { t: 'يكبر مع موقعك', d: 'ابدأ بعدد قليل من الفيستات، ثم وسّع النظام ليشمل الموقع كله.' }, { t: 'تطوير ودعم محلي', d: 'فريق هندسي مصري يطوّر النظام ويخصّصه لطبيعة موقعك.' }],
+    iA: 'حيث يكون الخطر حقيقيًا.', iP: 'مصمم للقطاعات التي يعمل فيها الناس في بيئات حارة أو مرتفعة أو معرضة للغازات.',
+    inds: ['المقاولات والبناء', 'المصانع', 'البترول والغاز', 'المناجم والمحاجر', 'المستودعات', 'محطات الكهرباء'],
+    qA: 'أسئلة شائعة.',
+    faq: [{ q: 'هل يحتاج الفيست إلى إنترنت؟', a: 'نعم، يرسل البيانات عبر شبكة واي فاي في موقع العمل إلى السحابة، ومنها إلى لوحة التحكم والتطبيق.' }, { q: 'كم يعمل بالشحنة الواحدة؟', a: 'يعمل ببطارية LiPo قابلة للشحن بسعة 1500 mAh. مدة التشغيل: [مدة التشغيل بالساعات].' }, { q: 'هل يمكن تخصيصه لموقعنا؟', a: 'نعم، يمكن ضبط حدود التنبيه واختيار الحساسات المناسبة لطبيعة العمل.' }, { q: 'كيف نبدأ؟', a: 'املأ النموذج بالأسفل وسنتواصل معك لترتيب عرض توضيحي ومناقشة احتياجات موقعك.' }],
+    cA: 'لنتحدث.', cP: 'أخبرنا عن موقع العمل وعدد العمّال، وسنقترح الحل المناسب لشركتك.', cEmail: 'البريد الإلكتروني', cDash: 'لوحة التحكم', cDashLink: 'جرّب لوحة التحكم المباشرة ‹',
+    fCompany: 'اسم الشركة', fName: 'اسم المسؤول', fPhone: 'رقم الهاتف', fWorkers: 'عدد العمّال تقريبًا', fIndustry: 'القطاع', fMessage: 'رسالتك', fSend: 'أرسل الطلب عبر Gmail', fSendApp: 'أو افتح تطبيق البريد', fNote: 'تُفتح رسالة جاهزة إلى 1221620@horus.edu.eg، اضغط إرسال لإتمام الطلب', other: 'أخرى',
+    mSubject: 'طلب عرض Safe Vest-IoT', mCompany: 'اسم الشركة', mName: 'اسم المسؤول', mPhone: 'رقم الهاتف', mInd: 'القطاع', mWorkers: 'عدد العمال',
+    foot1: 'Safe Vest‑IoT — فيست الأمان الذكي للعمّال', foot2: 'فريق كلية الهندسة، جامعة حورس — قسم الإلكترونيات والاتصالات',
+    altHero: 'فيست Safe Vest-IoT باللونين الكحلي والبرتقالي مع وحدة التحكم على الصدر', altClose: 'لقطة قريبة لوحدة الحساسات تعرض النبض', altWorker: 'عامل يرتدي الفيست فوق مبنى قيد الإنشاء وقت الغروب', altDash: 'لوحة تحكم المشرف', altApp1: 'الشاشة الرئيسية لتطبيق العامل', altApp2: 'شاشة الاستغاثة والرسائل', altExploded: 'مكونات وحدة التحكم مفككة'
+  },
+  en: {
+    ap: { hello: 'Welcome back', worker: 'Worker W‑014', connected: 'Vest connected', lastRead: 'Last reading seconds ago', normal: 'Normal',
+      metrics: [{ l: 'Heart rate', v: '78', u: 'bpm', c: '#E5383B' }, { l: 'Temperature', v: '36.8', u: '°C', c: '#F2711C' }, { l: 'Fall detected', v: 'No', u: '', c: '#0A84FF' }, { l: 'Gas level', v: '120', u: 'ppm', c: '#1F9D4A' }],
+      sosT: 'Emergency button', sosD: 'Press and hold to send SOS', msgFrom: 'Message from supervisor', msgPrev: 'High gas in Zone B, move away',
+      tabSos: 'SOS', tabMsg: 'Messages', hold: 'Hold for 3 seconds', holdD: 'Your supervisor gets an instant alert with your GPS location', chatWith: 'Chat with supervisor',
+      chat: [{ t: 'Alert: high gas in Zone B, move away now', time: '10:38', side: 'flex-start', bg: 'rgba(242,113,28,0.15)', fg: 'inherit' }, { t: 'Done, I’m in the east corridor', time: '10:39', side: 'flex-end', bg: '#0A84FF', fg: '#FFFFFF' }, { t: 'Good, the safety team is on the way', time: '10:40', side: 'flex-start', bg: 'rgba(142,142,147,0.18)', fg: 'inherit' }],
+      quick: ['I’m OK', 'Need help', 'Done'], type: 'Message your supervisor…' },
+        db: { title: 'Supervisor dashboard', live: 'Live', nav: [{ l: 'Overview', c: '#FFFFFF', bg: '#2C2C2E' }, { l: 'Workers', c: '#A1A1A6', bg: 'transparent' }, { l: 'Alerts', c: '#A1A1A6', bg: 'transparent' }, { l: 'Map', c: '#A1A1A6', bg: 'transparent' }, { l: 'Reports', c: '#A1A1A6', bg: 'transparent' }], worker: 'Worker W‑014', site: 'Zone B · Updated just now', safe: 'Safe', normal: 'Normal',
+      metrics: [{ l: 'Heart rate', v: '78', u: 'bpm', c: '#FF6B6B' }, { l: 'SpO2', v: '98', u: '%', c: '#64D2FF' }, { l: 'Body temp', v: '36.8', u: '°C', c: '#FF8A3D' }, { l: 'Air quality', v: '120', u: 'ppm', c: '#30D158' }],
+      trend: 'Heart-rate trend', trendSub: 'Last 60 seconds', loc: 'Worker location', zone: 'Zone B · Gate 3', alertsT: 'Alerts & messages',
+      alerts: [{ t: 'SOS request received', time: '10:42', c: '#FF453A' }, { t: 'Message sent to worker', time: '10:43', c: '#0A84FF' }, { t: 'Gas level normal', time: '10:40', c: '#30D158' }, { t: 'RFID check-in', time: '08:02', c: '#8E8E93' }],
+      sample: 'Illustrative interface with sample values' },
+        navLabel: 'Main menu', menuAria: 'Open menu', nFeatures: 'Features', nDash: 'Dashboard', nSpecs: 'Specs', nWhy: 'For business', nFaq: 'FAQ', nOrder: 'Get it',
+    langBtn: 'عربي', langAria: 'التبديل إلى العربية', themeAria: 'Toggle dark mode',
+    heroNew: 'New', heroTitle: 'Safety. Now smart.', heroT1: 'Safety.', introSub: 'Safety. Now smart.', introEnter: 'Enter with music', introMuted: 'Enter without sound', mOn: 'Stop music', mOff: 'Play music', mAriaOn: 'Pause music', mAriaOff: 'Play music', heroT2: 'Now smart.', ctaA: 'Protect your team. Starting today.', ctaB: 'Bring Safe Vest‑IoT to your site and let every supervisor see what they never could before.', ctaBtn: 'Request a demo', chips: [['78', 'Heart rate · bpm'], ['36.8°', 'Body temp'], ['GPS', 'Location on']], marq: ['Heart-rate monitoring', 'Gas detection', 'Fall detection', 'GPS tracking', 'SOS alerts', 'Real-time alerts'], heroSub: 'A vest your workers wear. A live view of their wellbeing for every supervisor.', heroCta: 'Request a demo', heroMore: 'Learn more ›',
+    stA: 'It watches every heartbeat.', stB: 'And alerts before danger strikes.',
+    stats: [{ n: '9', l: 'Sensors and modules in one vest' }, { n: 'Live', l: 'Real-time updates on the dashboard' }, { n: 'SOS', l: 'One-touch emergency from the app' }],
+    fA: 'Everything a supervisor needs.', fB: 'In one vest.',
+    feats: [
+      ['Heart rate & SpO2', 'Continuous heart-rate and blood-oxygen monitoring, with instant alerts on abnormal readings.'],
+      ['Body temperature', 'Spots early signs of heat stress in hot working environments.'],
+      ['Gas detection', 'Measures air quality around the worker and alerts when harmful gases rise.'],
+      ['Fall detection', 'Recognises a sudden fall automatically and notifies the supervisor, no button needed.'],
+      ['GPS location', 'Every worker on the map, so help reaches them fast.'],
+      ['SOS & messages', 'An emergency button in the worker app, plus direct messages with the supervisor.'],
+      ['RFID identity', 'Links each vest to the worker wearing it and logs attendance.'],
+      ['Obstacle warning', 'A distance sensor warns the worker when getting too close to an object.'],
+      ['Pressure & altitude', 'Barometric pressure and altitude, for context on where the worker is.']
+    ],
+    fieldA: 'Built for the site.', fieldB: 'Not the office.', fieldP: 'Light and comfortable enough for a full shift, powered by a rechargeable lithium battery.',
+    dEyebrow: 'Dashboard', dA: 'Your whole team.', dB: 'On one screen.', dP: 'Every worker’s readings update live, with colour-coded alerts, their location on the map and a saved history for review.', dLink: 'Open the live dashboard ›',
+    aEyebrow: 'Worker app', aA: 'Help.', aB: 'One touch away.', aP: 'Workers see their own readings on their phone. Hold SOS for three seconds and the supervisor is alerted instantly with their location, with direct messaging between them.',
+    hA: 'From the worker to the supervisor.', hB: 'In seconds.',
+    steps: [{ n: 1, t: 'Sensors measure', d: 'Heart rate, temperature, gas, motion and location, continuously.' }, { n: 2, t: 'ESP32 sends', d: 'The controller gathers readings and sends them over Wi‑Fi.' }, { n: 3, t: 'The cloud stores', d: 'Firebase Realtime Database receives the data and checks it against safety limits.' }, { n: 4, t: 'The supervisor acts', d: 'An instant alert on the dashboard and app, with the worker’s location and status.' }],
+    sA: 'Inside.', sB: 'Precise engineering in a small space.',
+    specs: [['Controller', 'ESP32 · Wi‑Fi'], ['Heart rate & SpO2', 'MAX30102'], ['Body temperature', 'MAX30205'], ['Gas & air quality', 'MQ‑135'], ['Motion & falls', 'MPU‑6050'], ['Location', 'NEO‑6M GPS'], ['Pressure & altitude', 'BMP280'], ['Distance & obstacles', 'HC‑SR04'], ['Worker ID', 'MFRC522 RFID'], ['Battery', 'LiPo 1500 mAh · 3.7 V'], ['Cloud', 'Firebase Realtime DB'], ['Apps', 'Web dashboard + mobile app']],
+    wA: 'Why your company will choose it.',
+    why: [{ t: 'Faster response', d: 'Alerts arrive the moment danger appears, with the worker’s location, so help starts right away.' }, { t: 'Prevention first', d: 'Catching heat stress and gas early lets you move workers out of harm’s way.' }, { t: 'Documented records', d: 'Saved readings and alerts support occupational-safety reporting and reviews.' }, { t: 'Less downtime', d: 'Fewer incidents mean fewer work stoppages and lower costs.' }, { t: 'Grows with you', d: 'Start with a few vests, then expand across the whole site.' }, { t: 'Local support', d: 'An Egyptian engineering team builds the system and tailors it to your site.' }],
+    iA: 'Where the risk is real.', iP: 'Designed for industries where people work in heat, at height or around gases.',
+    inds: ['Construction', 'Manufacturing', 'Oil & gas', 'Mining & quarries', 'Warehousing', 'Power plants'],
+    qA: 'Questions.',
+    faq: [{ q: 'Does the vest need internet?', a: 'Yes. It sends data over the site’s Wi‑Fi to the cloud, and from there to the dashboard and app.' }, { q: 'How long does a charge last?', a: 'It runs on a rechargeable 1500 mAh LiPo battery. Run time: [battery life in hours].' }, { q: 'Can it be tailored to our site?', a: 'Yes. Alert thresholds and the sensor set can be adjusted to your type of work.' }, { q: 'How do we start?', a: 'Fill in the form below and we’ll get in touch to arrange a demo and discuss your site.' }],
+    cA: 'Let’s talk.', cP: 'Tell us about your site and team size, and we’ll suggest the right setup for your company.', cEmail: 'Email', cDash: 'Dashboard', cDashLink: 'Try the live dashboard ›',
+    fCompany: 'Company', fName: 'Contact name', fPhone: 'Phone', fWorkers: 'Number of workers', fIndustry: 'Industry', fMessage: 'Message', fSend: 'Send via Gmail', fSendApp: 'Or open your mail app', fNote: 'A ready message to 1221620@horus.edu.eg opens; press Send to finish', other: 'Other',
+    mSubject: 'Safe Vest-IoT demo request', mCompany: 'Company', mName: 'Contact', mPhone: 'Phone', mInd: 'Industry', mWorkers: 'Workers',
+    foot1: 'Safe Vest‑IoT — the smart safety vest for workers', foot2: 'Faculty of Engineering, Horus University — Electronics & Communications',
+    altHero: 'Safe Vest-IoT jacket in navy and orange with the controller on the chest', altClose: 'Close-up of the sensor module showing heart rate', altWorker: 'Worker wearing the vest on a high-rise construction site at sunset', altDash: 'Supervisor dashboard', altApp1: 'Worker app home screen', altApp2: 'SOS and messages screen', altExploded: 'Exploded view of the controller electronics'
+  }
+};
+const THEMES = {
+  light: { bg: '#FFFFFF', alt: '#F5F5F7', card: '#FFFFFF', card2: '#F5F5F7', text: '#1D1D1F', muted: '#6E6E73', line: '#D2D2D7', accent: '#C2410C', link: '#0066CC', nav: 'rgba(245,245,247,0.8)', input: '#FFFFFF', glass: 'rgba(255,255,255,0.72)', glassLine: 'rgba(255,255,255,0.9)', cardLine: '#ECECEF' },
+  dark: { bg: '#000000', alt: '#0B0B0C', card: '#1C1C1E', card2: '#1C1C1E', text: '#F5F5F7', muted: '#A1A1A6', line: '#38383A', accent: '#FF8A3D', link: '#2997FF', nav: 'rgba(22,22,23,0.8)', input: '#2C2C2E', glass: 'rgba(28,28,30,0.7)', glassLine: 'rgba(255,255,255,0.12)', cardLine: '#2C2C2E' }
+};
+const TAB_ICONS = ['M3 11l9-8 9 8M5 10v10h14V10', 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', 'M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'];
+const TAB_L = { ar: ['الرئيسية', 'SOS', 'الرسائل', 'حسابي'], en: ['Home', 'SOS', 'Messages', 'Profile'] };
+function tabs(lang, active) { return TAB_L[lang].map((l, i) => ({ l, i: TAB_ICONS[i], c: i === active ? (i === 1 ? '#FF453A' : '#F2711C') : '#8E8E93' })); }
+
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+// Relaxing night jazz piano ballad in Db, ~64 bpm: rolled piano chords, slow melody, soft upright bass, brushes, warm hall
+const PROG = [
+  { r: 37, f: 44, v: [60, 65, 68, 75] }, { r: 46, f: 41, v: [61, 65, 68, 72] },
+  { r: 39, f: 46, v: [58, 61, 65, 66] }, { r: 44, f: 39, v: [60, 65, 66, 70] },
+  { r: 41, f: 48, v: [56, 60, 63, 68] }, { r: 46, f: 41, v: [61, 65, 68, 72] },
+  { r: 42, f: 49, v: [58, 61, 65, 68] }, { r: 44, f: 39, v: [58, 61, 63, 66] }
+];
+const MEL = [72, 73, 75, 77, 80, 82, 85, 87];
+class Lounge {
+  constructor() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AC();
+    const c = this.ctx;
+    this.master = c.createGain(); this.master.gain.value = 0;
+    this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -18; this.comp.ratio.value = 3;
+    this.warm = c.createBiquadFilter(); this.warm.type = 'lowpass'; this.warm.frequency.value = 5200;
+    this.bus = c.createGain();
+    this.verb = c.createConvolver(); this.verb.buffer = this.impulse(3.2);
+    this.wet = c.createGain(); this.wet.gain.value = 0.42;
+    this.bus.connect(this.warm); this.warm.connect(this.comp);
+    this.bus.connect(this.verb); this.verb.connect(this.wet); this.wet.connect(this.comp);
+    this.comp.connect(this.master); this.master.connect(c.destination);
+    const len = c.sampleRate, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this.noise = buf;
+    this.spb = 60 / 64; this.beat = 0; this.next = 0; this.lastMel = 4;
+  }
+  impulse(sec) {
+    const c = this.ctx, len = Math.floor(c.sampleRate * sec), buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    return buf;
+  }
+  piano(m, t, vel, dur) {
+    const c = this.ctx, f = mtof(m), out = c.createGain(), lp = c.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600 + vel * 20000, t); lp.frequency.exponentialRampToValueAtTime(700, t + dur);
+    out.gain.value = vel;
+    [[1, 1, 1], [2, 0.42, 0.7], [3, 0.16, 0.5], [4, 0.07, 0.35], [5, 0.03, 0.25]].forEach(([h, a, k]) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = f * h * (1 + (h * h - 1) * 0.00035);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(a * 0.3, t + 0.5 * k + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * k + 0.3);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(t + dur + 0.4);
+    });
+    lp.connect(out); out.connect(this.bus);
+  }
+  bass(m, t, dur) {
+    const c = this.ctx, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain(), lp = c.createBiquadFilter();
+    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m); g2.gain.value = 0.35;
+    lp.type = 'lowpass'; lp.frequency.value = 520;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t + 0.03); g.gain.exponentialRampToValueAtTime(0.14, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(this.comp);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.1); o2.stop(t + dur + 0.1);
+  }
+  brush(t, v, dur) {
+    const c = this.ctx, src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.noise; bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.5;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(this.bus); src.start(t, Math.random() * 0.3); src.stop(t + dur + 0.05);
+  }
+  schedule() {
+    const c = this.ctx;
+    while (this.next < c.currentTime + 0.4) {
+      const t = this.next, bar = Math.floor(this.beat / 4), pos = this.beat % 4, ch = PROG[bar % PROG.length];
+      if (pos === 0) {
+        this.bass(ch.r, t, this.spb * 2.2);
+        ch.v.forEach((m, i) => this.piano(m, t + 0.05 + i * 0.09, 0.05 - i * 0.004, this.spb * 4.2));
+      }
+      if (pos === 2) { this.bass(ch.f, t, this.spb * 2); if (Math.random() < 0.5) ch.v.slice(0, 3).forEach((m, i) => this.piano(m, t + i * 0.03, 0.028, this.spb * 2)); }
+      this.brush(t, 0.011, this.spb * 0.9);
+      const melOn = (bar % 16) >= 2;
+      if (melOn && (pos === 0 || pos === 2 || (pos === 3 && Math.random() < 0.3)) && Math.random() < 0.72) {
+        const step = [-2, -1, -1, 1, 1, 2][Math.floor(Math.random() * 6)];
+        this.lastMel = Math.max(0, Math.min(MEL.length - 1, this.lastMel + step));
+        const st = t + (pos === 3 ? this.spb * 0.5 : 0.12);
+        this.piano(MEL[this.lastMel], st, 0.065, this.spb * (pos === 0 ? 2.6 : 1.6));
+        if (Math.random() < 0.2) this.piano(MEL[Math.max(0, this.lastMel - 1)], st + this.spb * 0.66, 0.045, this.spb);
+      }
+      this.beat++; this.next += this.spb;
+    }
+  }
+  play() {
+    const c = this.ctx;
+    if (c.state !== 'running') c.resume();
+    if (this.next < c.currentTime) this.next = c.currentTime + 0.1;
+    this.master.gain.cancelScheduledValues(c.currentTime);
+    this.master.gain.setValueAtTime(this.master.gain.value, c.currentTime);
+    this.master.gain.linearRampToValueAtTime(0.85, c.currentTime + 3);
+    if (!this.timer) this.timer = setInterval(() => this.schedule(), 100);
+  }
+  pause() {
+    const c = this.ctx;
+    this.master.gain.cancelScheduledValues(c.currentTime);
+    this.master.gain.setValueAtTime(this.master.gain.value, c.currentTime);
+    this.master.gain.linearRampToValueAtTime(0, c.currentTime + 1);
+    setTimeout(() => { if (!this.playing) { clearInterval(this.timer); this.timer = null; c.suspend(); } }, 1100);
+  }
+  close() { clearInterval(this.timer); try { this.ctx.close(); } catch (e) {} }
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, music: true, lang: null, dark: null, company: '', name: '', phone: '', workers: '', industry: '0', message: '' };
+  }
+  componentDidMount() {
+    setTimeout(() => this.watchReveal(), 60);
+    this.unlock = () => { if (this.state.music && this.amb) this.amb.play(); this.dropUnlock(); };
+    this.dropUnlock = () => { ['pointerdown', 'touchend', 'click'].forEach((ev) => window.removeEventListener(ev, this.unlock, true)); };
+    try {
+      this.amb = new Lounge(); this.amb.playing = true; this.amb.play();
+      if (this.amb.ctx.state !== 'running') ['pointerdown', 'touchend', 'click'].forEach((ev) => window.addEventListener(ev, this.unlock, true));
+    } catch (e) {}
+  }
+  watchReveal() {
+    try {
+      if (window.CSS && CSS.supports('animation-timeline: view()')) return;
+      if (!this.io) this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-in', ''); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rv,.zm,.tilt,.slide,.pl,.pr').forEach((el) => { if (!el.hasAttribute('data-in') && !el.__watched) { el.__watched = true; this.io.observe(el); } });
+    } catch (e) {}
+  }
+  componentDidUpdate() { this.watchReveal(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this.dropUnlock) this.dropUnlock(); if (this.amb) this.amb.close(); }
+  setMusic(on) {
+    try {
+      if (on) { if (!this.amb) this.amb = new Lounge(); this.amb.playing = true; this.amb.play(); }
+      else if (this.amb) { this.amb.playing = false; this.amb.pause(); }
+      this.setState({ music: on });
+    } catch (e) { this.setState({ music: false }); }
+  }
+  renderVals() {
+    const s = this.state;
+    const lang = s.lang ?? (this.props.startLang ?? 'ar');
+    const dark = s.dark ?? (this.props.startDark ?? false);
+    const t = T[lang];
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    const inds = t.inds.concat([t.other]);
+    const indLabel = inds[Number(s.industry)] || '';
+    const body = [t.mCompany + ': ' + s.company, t.mName + ': ' + s.name, t.mPhone + ': ' + s.phone, t.mInd + ': ' + indLabel, t.mWorkers + ': ' + s.workers, '', s.message].join('\n');
+    const subject = t.mSubject + (s.company ? ' - ' + s.company : '');
+    return {
+      t: Object.assign({}, t, {
+        specs: t.specs.map(([k, v]) => ({ k, v })),
+      }),
+      feats: t.feats.map(([title, d], i) => ({ t: title, d, icon: ICONS[FEAT_META[i][0]], color: FEAT_META[i][1], tint: FEAT_META[i][1] + '1F' })),
+      chips: t.chips.map(([v, l], i) => ({ v, l, icon: ICONS[['heart', 'temp', 'pin'][i]], color: ['#E5383B', '#F2711C', '#0A84FF'][i], tint: ['#E5383B', '#F2711C', '#0A84FF'][i] + '22', cls: ['fl2', 'fl3', 'fl2'][i], pos: ['top: 14%; inset-inline-start: 4%', 'top: 38%; inset-inline-end: 3%', 'bottom: 14%; inset-inline-start: 10%'][i] })),
+      marq: t.marq.concat(t.marq).map((l, i) => ({ l, c: ['#FF8A3D', '#2997FF', '#FF4D6D', '#30D158', '#7B61FF', '#FFD60A'][i % 6] })),
+      indOpts: inds.map((l, i) => ({ l, v: String(i) })),
+      menuOpen: s.menuOpen,
+      menuIcon: s.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16',
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuItems: [['#features', t.nFeatures], ['#dashboard', t.nDash], ['#specs', t.nSpecs], ['#why', t.nWhy], ['#faq', t.nFaq]].map(([h, l]) => ({ h, l })),
+      music: s.music,
+      musicLabel: s.music ? t.mOn : t.mOff,
+      musicAria: s.music ? t.mAriaOn : t.mAriaOff,
+      toggleMusic: (e) => { e.stopPropagation(); if (this.dropUnlock) this.dropUnlock(); this.setMusic(!s.music); },
+      bars: [0, 1, 2, 3].map((i) => ({ cls: s.music ? 'eqb' : '', col: ['#FF8A3D', '#FF4D6D', '#7B61FF', '#2997FF'][i], d: (i * -0.22) + 's', s: s.music ? 1 : [0.35, 0.6, 0.45, 0.7][i] })),
+      tabsHome: tabs(lang, 0), tabsSos: tabs(lang, 1),
+      c: dark ? THEMES.dark : THEMES.light,
+      dark, light: !dark, lang,
+      dir: lang === 'ar' ? 'rtl' : 'ltr',
+      font: lang === 'ar' ? "'IBM Plex Sans Arabic', -apple-system, system-ui, sans-serif" : "Inter, -apple-system, system-ui, sans-serif",
+      track: lang === 'ar' ? '0' : '-0.02em',
+      toggleLang: () => this.setState({ lang: lang === 'ar' ? 'en' : 'ar' }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      dashboardUrl: this.props.dashboardUrl ?? 'https://smart-safety-jacke.web.app',
+      company: s.company, name: s.name, phone: s.phone, workers: s.workers, industry: s.industry, message: s.message,
+      setCompany: set('company'), setName: set('name'), setPhone: set('phone'), setWorkers: set('workers'), setIndustry: set('industry'), setMessage: set('message'),
+      submitForm: () => window.__submit(this),
+      sendLabel: s.sending ? (lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…') : (lang === 'ar' ? 'أرسل الطلب' : 'Send request'),
+      formStatus: s.formStatus || '', formColor: s.formOk ? '#1F9D4A' : '#E5383B',
+      gmailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=1221620@horus.edu.eg&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+      mailHref: 'mailto:1221620@horus.edu.eg?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+    };
+  }
+}
+
+
+const RX = /\{\{\s*([^}]+?)\s*\}\}/g;
+function get(scope, path) {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false; if (/^-?\d/.test(path)) return Number(path);
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+}
+const interp = (str, scope) => str.replace(RX, (_, p) => { const v = get(scope, p); return v == null ? '' : String(v); });
+const single = (str) => { const m = str && str.match(/^\{\{\s*([^}]+?)\s*\}\}$/); return m ? m[1] : null; };
+function build(node, scope, parent) {
+  for (const n of node.childNodes) {
+    if (n.nodeType === 3) { parent.appendChild(document.createTextNode(interp(n.nodeValue, scope))); continue; }
+    if (n.nodeType !== 1) continue;
+    const tag = n.localName;
+    if (tag === 'sc-for') {
+      const list = get(scope, single(n.getAttribute('list'))) || [], as = n.getAttribute('as');
+      list.forEach((it, i) => { const sc = Object.create(scope); sc[as] = it; sc.$index = i; build(n, sc, parent); });
+      continue;
+    }
+    if (tag === 'sc-if') { if (get(scope, single(n.getAttribute('value')))) build(n, scope, parent); continue; }
+    const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.localName) : document.createElement(n.localName);
+    let val;
+    for (const a of n.attributes) {
+      const name = a.name, p = single(a.value);
+      if (name.startsWith('hint-')) continue;
+      if (/^on/.test(name) && p) {
+        const fn = get(scope, p); let ev = name.slice(2);
+        if (ev === 'change' && (tag === 'input' || tag === 'textarea')) ev = 'input';
+        if (typeof fn === 'function') el.addEventListener(ev, fn);
+        continue;
+      }
+      if (name === 'value' && p && tag !== 'option') { val = get(scope, p); continue; }
+      const v = p ? get(scope, p) : interp(a.value, scope);
+      el.setAttribute(name, v == null ? '' : String(v));
+    }
+    build(n, scope, el);
+    if (n.hasAttribute('data-options')) (get(scope, n.getAttribute('data-options')) || []).forEach((o) => { const op = document.createElement('option'); op.value = o.v; op.textContent = o.l; el.appendChild(op); });
+    parent.appendChild(el);
+    if (val !== undefined) el.value = val == null ? '' : val;
+  }
+}
+const tpl = document.getElementById('tpl'), root = document.getElementById('app');
+let comp, mounted = false;
+function render() {
+  const y = window.scrollY; root.style.minHeight = root.offsetHeight + 'px';
+  const frag = document.createDocumentFragment(); build(tpl.content, comp.renderVals(), frag);
+  root.replaceChildren(frag); window.scrollTo(0, y); root.style.minHeight = '';
+  const d = root.firstElementChild; if (d) { document.documentElement.lang = d.getAttribute('lang') || 'ar'; document.documentElement.dir = d.getAttribute('dir') || 'rtl'; }
+  if (mounted && comp.componentDidUpdate) comp.componentDidUpdate();
+}
+window.__submit = async (c) => {
+  const s = c.state, lang = s.lang || 'ar', ar = lang === 'ar', t = T[lang];
+  if (!s.name.trim() || !(s.phone.trim() || s.company.trim())) { c.setState({ formOk: false, formStatus: ar ? 'من فضلك اكتب اسمك ورقم الهاتف أو اسم الشركة.' : 'Please add your name and a phone number or company.' }); return; }
+  c.setState({ sending: true, formStatus: '' });
+  const inds = t.inds.concat([t.other]);
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/1221620@horus.edu.eg', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'Safe Vest-IoT — ' + (ar ? 'طلب جديد' : 'New request') + (s.company ? ' — ' + s.company : ''), _template: 'table', _captcha: 'false',
+        [t.mCompany]: s.company, [t.mName]: s.name, [t.mPhone]: s.phone, [t.mInd]: inds[Number(s.industry)] || '', [t.mWorkers]: s.workers, [t.fMessage]: s.message })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status);
+    c.setState({ sending: false, formOk: true, formStatus: ar ? 'تم إرسال طلبك بنجاح، سنتواصل معك قريبًا.' : 'Your request was sent. We’ll be in touch soon.', company: '', name: '', phone: '', workers: '', message: '' });
+  } catch (e) {
+    c.setState({ sending: false, formOk: false, formStatus: ar ? 'تعذّر الإرسال الآن، راسلنا مباشرة على 1221620@horus.edu.eg' : 'Couldn’t send right now. Email us at 1221620@horus.edu.eg' });
+  }
+};
+comp = new Component({});
+render(); mounted = true;
+if (comp.componentDidMount) comp.componentDidMount();
+
+</script>
+</body>
+</html>
