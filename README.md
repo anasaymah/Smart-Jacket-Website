@@ -2,6 +2,8 @@
 
 # Safe Vest-IoT — Smart Safety Vest website
 
+<p align="center"><a href="https://anasaymah.github.io/Smart-Jacket-Website/"><b>🌐 Open the live website → anasaymah.github.io/Smart-Jacket-Website</b></a></p>
+
 Marketing website for **Safe Vest-IoT** (*Design and Implementation of an IoT Smart Safety Vest*), a graduation project from the Faculty of Engineering, Horus University — Electronics & Communications.
 
 The vest monitors a worker's heart rate, SpO2, body temperature, gas levels, falls and GPS location, and sends live readings and alerts to a supervisor dashboard and a worker mobile app.
