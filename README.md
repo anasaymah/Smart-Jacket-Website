@@ -16,7 +16,6 @@ The vest monitors a worker's heart rate, SpO2, body temperature, gas levels, fal
 - Light and dark mode
 - Apple-style scroll animations, parallax and animated gradients
 - Live-looking dashboard and mobile-app mockups, built in code
-- Background night-jazz piano music generated in the browser, with a stop button
 - Company contact form that sends requests straight to email (via [FormSubmit](https://formsubmit.co))
 - Works on phones, tablets and desktops
 
