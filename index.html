@@ -24,36 +24,36 @@ a{text-decoration:none}a:hover{text-decoration:underline}
 input,select,textarea,button{font-family:inherit}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
 .tr{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
-@keyframes rise{from{opacity:0;transform:translateY(70px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes zoom{from{opacity:.25;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-@keyframes heroin{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes zoom{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes heroin{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes lift{from{transform:translateY(90px) scale(.94)}to{transform:none}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
 .dr{stroke-dasharray:700;animation:draw 2.4s ease-out both}
 @keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-50px) scale(1.2)}}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:orb 12s ease-in-out infinite;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);animation:orb 18s ease-in-out infinite;pointer-events:none;opacity:.75}
 @keyframes shine{to{background-position:200% center}}
-.gt{background:linear-gradient(90deg,#FF8A3D,#FF4D6D,#7B61FF,#2997FF,#FF8A3D);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes marquee{to{transform:translateX(-50%)}}.mq{display:flex;width:max-content;animation:marquee 40s linear infinite}
-@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.gb{background:linear-gradient(120deg,#F2711C,#FF4D6D,#7B61FF,#2997FF,#F2711C);background-size:300% 300%;animation:bgmove 12s ease infinite}
-.cardh{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.cardh:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 26px 60px rgba(242,113,28,.2)}
-.fl2{animation:float 5s ease-in-out infinite;animation-delay:-2.5s}.fl3{animation:float 7s ease-in-out infinite;animation-delay:-1s}
+.gt{background:linear-gradient(90deg,#FF9A62,#F7768E,#A78BFA,#60A5FA,#FF9A62);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}.mq{display:flex;width:max-content;animation:marquee 60s linear infinite}
+@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.gb{background:linear-gradient(120deg,#FF9A62,#F7768E,#A78BFA,#60A5FA,#FF9A62);background-size:300% 300%;animation:bgmove 20s ease infinite}
+.cardh{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}.cardh:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(30,30,60,.10)}
+.fl2{animation:float 7s ease-in-out infinite;animation-delay:-2.5s}.fl3{animation:float 9s ease-in-out infinite;animation-delay:-1s}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog{display:none}
-@keyframes tilt{from{opacity:.2;transform:perspective(1400px) rotateX(32deg) scale(.86) translateY(60px)}to{opacity:1;transform:none}}
-@keyframes heroexit{to{transform:scale(.9) translateY(40px);opacity:.5;filter:blur(4px)}}
+@keyframes tilt{from{opacity:.25;transform:perspective(1600px) rotateX(16deg) scale(.93) translateY(40px)}to{opacity:1;transform:none}}
+@keyframes heroexit{to{transform:scale(.95) translateY(24px);opacity:.6;filter:blur(2px)}}
 @keyframes zoomout{from{transform:scale(1.25)}to{transform:scale(1)}}
 @keyframes px{from{transform:translateY(-9%) scale(1.18)}to{transform:translateY(9%) scale(1.18)}}
 @keyframes fillx{to{background-position:0 0}}@keyframes fillr{to{background-position:100% 0}}
-@keyframes slidein{from{opacity:0;transform:translateX(var(--sx,-60px))}to{opacity:1;transform:none}}
-@keyframes phoneL{from{opacity:.2;transform:translateY(120px) rotate(-8deg)}to{opacity:1;transform:none}}
-@keyframes phoneR{from{opacity:.2;transform:translateY(200px) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateX(var(--sx,-36px))}to{opacity:1;transform:none}}
+@keyframes phoneL{from{opacity:.25;transform:translateY(90px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes phoneR{from{opacity:.25;transform:translateY(150px) rotate(4deg)}to{opacity:1;transform:none}}
 @keyframes sweep{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
-.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.btn:hover{transform:scale(1.06);box-shadow:0 14px 34px rgba(0,113,227,.35)}
+.btn{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;box-shadow:0 6px 18px rgba(0,113,227,.18)}.btn:hover{transform:scale(1.04);box-shadow:0 12px 30px rgba(0,113,227,.26)}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg)}.btn:hover::after{animation:sweep .8s ease}
-.fill{background-image:linear-gradient(90deg,#F5F5F7 50%,#3A3A3C 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-[dir=rtl] .fill{background-image:linear-gradient(270deg,#F5F5F7 50%,#3A3A3C 50%);background-position:0 0}
-[dir=rtl] .slide{--sx:60px}
+.fill{background-image:linear-gradient(90deg,#F5F5F7 50%,#4B505C 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+[dir=rtl] .fill{background-image:linear-gradient(270deg,#F5F5F7 50%,#4B505C 50%);background-position:0 0}
+[dir=rtl] .slide{--sx:36px}
 @supports not (animation-timeline:view()){.rv,.zm,.tilt,.slide,.pl,.pr{opacity:0;transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s;filter:blur(8px)}
 .zm{transform:scale(.88)}.tilt{transform:perspective(1400px) rotateX(24deg) scale(.9)}.pl{transform:translateY(100px) rotate(-6deg)}.pr{transform:translateY(160px) rotate(6deg)}.slide{transform:translateX(var(--sx,-50px))}
 [data-in]{opacity:1!important;transform:none!important;filter:none!important}.fill{background:none!important;color:#F5F5F7!important}}
@@ -64,9 +64,14 @@ html{scroll-behavior:smooth}section[id]{scroll-margin-top:56px}
 .par2{translate:calc(var(--mx,0) * 34px) calc(var(--my,0) * 24px);transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 .cardh{position:relative;overflow:hidden}.cardh::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,138,61,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}.cardh:hover::before{opacity:1}
 .cardh>*{position:relative}
-.heroimg{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+.heroimg{-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 74%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+[data-theme=dark] .lightimg{filter:brightness(.8) contrast(.96) saturate(.95);transition:filter .5s}
+h1,h2{font-weight:600!important}
+.panel{margin:16px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(10,12,20,.12)}
+.mqfade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+img{border-radius:inherit}
 .menubtn{display:none}.mpanel{display:none}
-@media (max-width:820px){#top .fl2,#top .fl3{zoom:.6}#top h1{font-size:46px!important;line-height:1.15!important}
+@media (max-width:820px){.panel{margin:10px!important;border-radius:30px!important}#top .fl2,#top .fl3{zoom:.6}#top h1{font-size:46px!important;line-height:1.15!important}
 h2{font-size:34px!important;line-height:1.2!important}h3{font-size:21px!important}#top p{font-size:19px!important}
 section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 .cardh,.fcard{padding:24px!important;min-height:0!important;border-radius:22px!important}
@@ -75,25 +80,25 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 .snap{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -18px;padding:6px 18px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.snap::-webkit-scrollbar{display:none}.snap>*{flex:0 0 82%;scroll-snap-align:center}
 .par,.par2{translate:none}.phones>div{zoom:.58}
 .phones>div:nth-child(2){margin-top:32px!important}.navlinks{display:none!important}.menubtn{display:flex!important}.mpanel{display:flex!important}.ordbtn{display:none!important}.hdr{flex-wrap:nowrap!important;padding:0 14px!important}}
-.mq2{display:flex;width:max-content;animation:marquee 46s linear infinite reverse}
+.mq2{display:flex;width:max-content;animation:marquee 72s linear infinite reverse}
 @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
-.hi{animation:heroin 1.2s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}
-.fl{animation:float 6s ease-in-out infinite}
+.hi{animation:heroin 1.6s cubic-bezier(.16,1,.3,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.5s}.d4{animation-delay:.7s}
+.fl{animation:float 8s ease-in-out infinite}
 .gl{animation:glow 3s ease-in-out infinite}
 @supports (animation-timeline:view()){
-.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
-.zm{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+.rv{animation:rise cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 5% cover 34%}
+.zm{animation:zoom cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 50%}
 .lf{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
-.tilt{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.tilt{animation:tilt cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 45%}
 .hx{animation:heroexit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-.zo{animation:zoomout linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.zo{animation:zoomout cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 60%}
 .px{animation:px linear both;animation-timeline:view()}
-.fill{animation:fillx linear both;animation-timeline:view();animation-range:cover 15% cover 45%}
+.fill{animation:fillx cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:cover 15% cover 45%}
 [dir=rtl] .fill{animation-name:fillr}
-.slide{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-.pl{animation:phoneL linear both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.slide{animation:slidein cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.pl{animation:phoneL cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 55%}
 .stg>*:nth-child(3n+2){animation-range:entry 8% cover 34%}.stg>*:nth-child(3n){animation-range:entry 16% cover 40%}
-.prog{display:block;position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,#FF8A3D,#FF4D6D,#2997FF);z-index:20;animation:grow linear both;animation-timeline:scroll()}}
+.prog{display:block;position:fixed;top:0;left:0;right:0;height:2px;transform-origin:0 50%;background:linear-gradient(90deg,#FF9A62,#F7768E,#60A5FA);z-index:20;border-radius:0 3px 3px 0;animation:grow linear both;animation-timeline:scroll()}}
 @media (prefers-reduced-motion:reduce){.tilt,.hx,.zo,.px,.slide,.pl,.pr,.mq2,.gt,.gb,.mq,.orb,.fl2,.fl3,.dr,.hi,.rv,.zm,.lf,.fl,.gl{animation:none!important}.tr{transition:none}.fill{color:#F5F5F7;background:none}}
 </style>
 
@@ -101,7 +106,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div dir="{{dir}}" lang="{{lang}}" class="tr" style="overflow-x: clip; font-family: {{font}}; color: {{c.text}}; background: {{c.bg}}; line-height: 1.6">
+<div dir="{{dir}}" lang="{{lang}}" data-theme="{{themeName}}" class="tr" style="overflow-x: clip; font-family: {{font}}; color: {{c.text}}; background: {{c.bg}}; line-height: 1.6">
 <div class="prog" aria-hidden="true"></div>
 
 <!-- NAV -->
@@ -134,7 +139,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </header>
 
 <!-- HERO -->
-<section id="top" class="tr" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}" style="position: relative; background: {{c.alt}}; padding: 72px 22px 0; text-align: center; overflow: hidden">
+<section id="top" class="tr" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}" style="position: relative; background: {{c.alt}}; padding: 72px 22px 24px; text-align: center; overflow: hidden">
 <span class="orb" style="width: 520px; height: 520px; top: -160px; inset-inline-end: -120px; background: rgba(255,138,61,0.45)"></span>
 <span class="orb" style="width: 460px; height: 460px; top: 260px; inset-inline-start: -160px; background: rgba(41,151,255,0.35); animation-delay: -4s"></span>
 <span class="orb" style="width: 380px; height: 380px; bottom: -120px; inset-inline-end: 20%; background: rgba(255,77,109,0.3); animation-delay: -8s"></span>
@@ -148,21 +153,21 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </div>
 </div>
 <div class="hi d4" style="position: relative; max-width: 1200px; margin: 28px auto 0">
-<sc-for list="{{chips}}" as="ch" hint-placeholder-count="3"><div class="{{ch.cls}}" style="position: absolute; {{ch.pos}}; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 18px; background: {{c.glass}}; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid {{c.glassLine}}; box-shadow: 0 16px 40px rgba(0,0,0,0.12); text-align: start"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{ch.tint}}; color: {{ch.color}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ch.icon}}"/></svg></span><div style="display: flex; flex-direction: column; line-height: 1.25"><strong dir="ltr" style="font-size: 17px; text-align: start">{{ch.v}}</strong><span style="font-size: 12px; color: {{c.muted}}">{{ch.l}}</span></div></div></sc-for>
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="3"><div class="{{ch.cls}}" style="position: absolute; {{ch.pos}}; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 18px; background: {{c.glass}}; backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid {{c.glassLine}}; box-shadow: 0 18px 40px rgba(20,20,40,0.08); text-align: start"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{ch.tint}}; color: {{ch.color}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ch.icon}}"/></svg></span><div style="display: flex; flex-direction: column; line-height: 1.25"><strong dir="ltr" style="font-size: 17px; text-align: start">{{ch.v}}</strong><span style="font-size: 12px; color: {{c.muted}}">{{ch.l}}</span></div></div></sc-for>
 <div class="fl par">
-<img class="hx heroimg" src="assets/hero.jpg" alt="{{t.altHero}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px 28px 0 0; display: block">
+<img class="hx heroimg lightimg" src="assets/hero.jpg" alt="{{t.altHero}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 36px; display: block">
 </div>
 </div>
 </section>
 
 <!-- MARQUEE -->
-<div aria-hidden="true" style="background: #000000; color: #F5F5F7; overflow: hidden; padding: 22px 0; border-top: 1px solid #1C1C1E; border-bottom: 1px solid #1C1C1E" dir="ltr">
-<div class="mq"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 26px; font-weight: 600; white-space: nowrap"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
-<div class="mq2" style="margin-top: 14px; opacity: .55"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 18px; font-weight: 500; white-space: nowrap; color: #A1A1A6"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
+<div aria-hidden="true" class="tr mqfade" style="background: {{c.bg}}; color: {{c.text}}; overflow: hidden; padding: 30px 0 14px" dir="ltr">
+<div class="mq"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 24px; font-weight: 500; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
+<div class="mq2" style="margin-top: 14px; opacity: .55"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 18px; font-weight: 500; white-space: nowrap; color: {{c.muted}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
 </div>
 
 <!-- STATEMENT (black) -->
-<section style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<section class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; text-align: center; letter-spacing: {{track}}"><span class="fill">{{t.stA}}</span><br><span class="gt">{{t.stB}}</span></h2>
 <div class="zm" style="position: relative; border-radius: 28px; overflow: hidden">
@@ -203,7 +208,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </section>
 
 <!-- DASHBOARD (black) -->
-<section id="dashboard" style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<section id="dashboard" class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; text-align: center">
 <span class="rv" style="color: #FF8A3D; font-size: 19px; font-weight: 600">{{t.dEyebrow}}</span>
 <h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.dA}}<br><span class="gt">{{t.dB}}</span></h2>
@@ -321,7 +326,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <section id="specs" class="tr" style="background: {{c.alt}}; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
 <h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.sA}}<br><span style="color: {{c.muted}}">{{t.sB}}</span></h2>
-<div class="zm" style="border-radius: 28px; overflow: hidden"><img class="zo" loading="lazy" decoding="async" src="assets/exploded.jpg" alt="{{t.altExploded}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
+<div class="zm" style="border-radius: 28px; overflow: hidden"><img class="zo lightimg" loading="lazy" decoding="async" src="assets/exploded.jpg" alt="{{t.altExploded}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 48px">
 <sc-for list="{{t.specs}}" as="r" hint-placeholder-count="12">
 <div class="slide tr" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid {{c.line}}; font-size: 17px"><span style="color: {{c.muted}}">{{r.k}}</span><strong style="font-weight: 600">{{r.v}}</strong></div>
@@ -343,7 +348,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </section>
 
 <!-- INDUSTRIES -->
-<section style="background: #000000; color: #F5F5F7; padding: 120px 22px">
+<section class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; align-items: center; text-align: center">
 <h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.iA}}</h2>
 <p class="rv" style="margin: 0; font-size: 21px; color: #A1A1A6; max-width: 640px">{{t.iP}}</p>
@@ -354,7 +359,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="tr" style="background: {{c.bg}}; border-top: 1px solid {{c.line}}; padding: 120px 22px">
+<section id="faq" class="tr" style="background: {{c.bg}}; padding: 120px 22px">
 <div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
 <h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.qA}}</h2>
 <div class="tr" style="display: flex; flex-direction: column; border-bottom: 1px solid {{c.line}}">
@@ -366,7 +371,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </section>
 
 <!-- CTA -->
-<section class="gb" style="color: #FFFFFF; padding: 110px 22px; text-align: center">
+<section class="gb panel" style="color: #FFFFFF; padding: 110px 22px; text-align: center">
 <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px">
 <h2 class="rv" style="margin: 0; font-size: 64px; line-height: 1.1; font-weight: 700; letter-spacing: {{track}}">{{t.ctaA}}</h2>
 <p class="rv" style="margin: 0; font-size: 22px; color: rgba(255,255,255,0.9); max-width: 640px">{{t.ctaB}}</p>
@@ -411,7 +416,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: {{c.muted}}">
 <span>{{t.foot1}}</span>
 <span>{{t.foot2}}</span>
-<span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="{{dashboardUrl}}" target="_blank" rel="noopener" style="color: {{c.muted}}">{{t.nDash}}</a><a href="mailto:1221620@horus.edu.eg" style="color: {{c.muted}}">1221620@horus.edu.eg</a><a href="https://github.com/anasaymah/Smart-Jacket-Website" target="_blank" rel="noopener" style="color: {{c.muted}}">GitHub</a></span>
+<span style="display: flex; gap: 18px; flex-wrap: wrap"><a href="{{dashboardUrl}}" target="_blank" rel="noopener" style="color: {{c.muted}}">{{t.nDash}}</a><a href="mailto:1221620@horus.edu.eg" dir="ltr" style="color: {{c.muted}}">1221620@horus.edu.eg</a><a href="https://github.com/anasaymah/Smart-Jacket-Website" target="_blank" rel="noopener" style="color: {{c.muted}}">GitHub</a></span>
 </div>
 </footer>
 
@@ -540,8 +545,8 @@ const T = {
   }
 };
 const THEMES = {
-  light: { bg: '#FFFFFF', alt: '#F5F5F7', card: '#FFFFFF', card2: '#F5F5F7', text: '#1D1D1F', muted: '#6E6E73', line: '#D2D2D7', accent: '#C2410C', link: '#0066CC', nav: 'rgba(245,245,247,0.8)', input: '#FFFFFF', glass: 'rgba(255,255,255,0.72)', glassLine: 'rgba(255,255,255,0.9)', cardLine: '#ECECEF' },
-  dark: { bg: '#000000', alt: '#0B0B0C', card: '#1C1C1E', card2: '#1C1C1E', text: '#F5F5F7', muted: '#A1A1A6', line: '#38383A', accent: '#FF8A3D', link: '#2997FF', nav: 'rgba(22,22,23,0.8)', input: '#2C2C2E', glass: 'rgba(28,28,30,0.7)', glassLine: 'rgba(255,255,255,0.12)', cardLine: '#2C2C2E' }
+  light: { bg: '#FBFBFD', alt: '#FBFBFD', card: '#F2F2F6', card2: '#F2F2F6', text: '#1D1D1F', muted: '#6E6E73', line: '#E4E4EA', panel: 'linear-gradient(180deg, #171A22 0%, #0E1015 100%)', panelLine: 'transparent', accent: '#C2410C', link: '#0066CC', nav: 'rgba(245,245,247,0.8)', input: '#FFFFFF', glass: 'rgba(255,255,255,0.68)', glassLine: 'rgba(255,255,255,0.9)', cardLine: 'rgba(0,0,0,0.03)' },
+  dark: { bg: '#0E0F13', alt: '#0E0F13', card: '#191B21', card2: '#191B21', text: '#EDEDF0', muted: '#9A9CA6', line: '#272932', panel: 'linear-gradient(180deg, #181A21 0%, #121318 100%)', panelLine: 'rgba(255,255,255,0.06)', accent: '#FF8A3D', link: '#2997FF', nav: 'rgba(22,22,23,0.8)', input: '#2C2C2E', glass: 'rgba(28,28,30,0.7)', glassLine: 'rgba(255,255,255,0.12)', cardLine: 'rgba(255,255,255,0.05)' }
 };
 const TAB_ICONS = ['M3 11l9-8 9 8M5 10v10h14V10', 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', 'M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'];
 const TAB_L = { ar: ['الرئيسية', 'SOS', 'الرسائل', 'حسابي'], en: ['Home', 'SOS', 'Messages', 'Profile'] };
@@ -580,7 +585,7 @@ class Component extends DCLogic {
       }),
       feats: t.feats.map(([title, d], i) => ({ t: title, d, icon: ICONS[FEAT_META[i][0]], color: FEAT_META[i][1], tint: FEAT_META[i][1] + '1F' })),
       chips: t.chips.map(([v, l], i) => ({ v, l, icon: ICONS[['heart', 'temp', 'pin'][i]], color: ['#E5383B', '#F2711C', '#0A84FF'][i], tint: ['#E5383B', '#F2711C', '#0A84FF'][i] + '22', cls: ['fl2 par2', 'fl3 par2', 'fl2 par2'][i], pos: ['top: 14%; inset-inline-start: 4%', 'top: 38%; inset-inline-end: 3%', 'bottom: 14%; inset-inline-start: 10%'][i] })),
-      marq: t.marq.concat(t.marq).map((l, i) => ({ l, c: ['#FF8A3D', '#2997FF', '#FF4D6D', '#30D158', '#7B61FF', '#FFD60A'][i % 6] })),
+      marq: t.marq.concat(t.marq).map((l, i) => ({ l, c: ['#FF9A62', '#60A5FA', '#F7768E', '#4ADE80', '#A78BFA', '#FBBF24'][i % 6] })),
       indOpts: inds.map((l, i) => ({ l, v: String(i) })),
       heroMove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); el.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); },
       heroLeave: (e) => { e.currentTarget.style.setProperty('--mx', '0'); e.currentTarget.style.setProperty('--my', '0'); },
@@ -592,7 +597,7 @@ class Component extends DCLogic {
       menuItems: [['#features', t.nFeatures], ['#dashboard', t.nDash], ['#specs', t.nSpecs], ['#why', t.nWhy], ['#faq', t.nFaq]].map(([h, l]) => ({ h, l })),
       tabsHome: tabs(lang, 0), tabsSos: tabs(lang, 1),
       c: dark ? THEMES.dark : THEMES.light,
-      dark, light: !dark, lang,
+      dark, light: !dark, lang, themeName: dark ? 'dark' : 'light',
       dir: lang === 'ar' ? 'rtl' : 'ltr',
       font: lang === 'ar' ? "'IBM Plex Sans Arabic', -apple-system, system-ui, sans-serif" : "Inter, -apple-system, system-ui, sans-serif",
       track: lang === 'ar' ? '0' : '-0.02em',
