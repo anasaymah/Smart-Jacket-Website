@@ -24,7 +24,7 @@ a{text-decoration:none}a:hover{text-decoration:underline}
 input,select,textarea,button{font-family:inherit}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #0A84FF;outline-offset:2px}
 .tr{transition:background-color .5s ease,color .5s ease,border-color .5s ease}
-@keyframes rise{from{opacity:0;transform:translateY(46px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(70px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes zoom{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes heroin{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes lift{from{transform:translateY(90px) scale(.94)}to{transform:none}}
@@ -34,20 +34,20 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 @keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-50px) scale(1.2)}}
 .orb{position:absolute;border-radius:50%;filter:blur(110px);animation:orb 18s ease-in-out infinite;pointer-events:none;opacity:.75}
 @keyframes shine{to{background-position:200% center}}
-.gt{background:linear-gradient(90deg,#FF9A62,#F7768E,#A78BFA,#60A5FA,#FF9A62);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 12s linear infinite}
+.gt{background:linear-gradient(90deg,#FF8A3D,#FF4D6D,#7B61FF,#2997FF,#FF8A3D);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes marquee{to{transform:translateX(-50%)}}.mq{display:flex;width:max-content;animation:marquee 60s linear infinite}
-@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.gb{background:linear-gradient(120deg,#FF9A62,#F7768E,#A78BFA,#60A5FA,#FF9A62);background-size:300% 300%;animation:bgmove 20s ease infinite}
+@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}.gb{background:linear-gradient(120deg,#F2711C,#FF4D6D,#7B61FF,#2997FF,#F2711C);background-size:300% 300%;animation:bgmove 12s ease infinite}
 .cardh{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}.cardh:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(30,30,60,.10)}
 .fl2{animation:float 7s ease-in-out infinite;animation-delay:-2.5s}.fl3{animation:float 9s ease-in-out infinite;animation-delay:-1s}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}.prog{display:none}
-@keyframes tilt{from{opacity:.25;transform:perspective(1600px) rotateX(16deg) scale(.93) translateY(40px)}to{opacity:1;transform:none}}
+@keyframes tilt{from{opacity:.2;transform:perspective(1400px) rotateX(32deg) scale(.86) translateY(60px)}to{opacity:1;transform:none}}
 @keyframes heroexit{to{transform:scale(.95) translateY(24px);opacity:.6;filter:blur(2px)}}
 @keyframes zoomout{from{transform:scale(1.25)}to{transform:scale(1)}}
 @keyframes px{from{transform:translateY(-9%) scale(1.18)}to{transform:translateY(9%) scale(1.18)}}
 @keyframes fillx{to{background-position:0 0}}@keyframes fillr{to{background-position:100% 0}}
 @keyframes slidein{from{opacity:0;transform:translateX(var(--sx,-36px))}to{opacity:1;transform:none}}
-@keyframes phoneL{from{opacity:.25;transform:translateY(90px) rotate(-4deg)}to{opacity:1;transform:none}}
-@keyframes phoneR{from{opacity:.25;transform:translateY(150px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes phoneL{from{opacity:.2;transform:translateY(120px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes phoneR{from{opacity:.2;transform:translateY(200px) rotate(8deg)}to{opacity:1;transform:none}}
 @keyframes sweep{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
 .btn{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;box-shadow:0 6px 18px rgba(0,113,227,.18)}.btn:hover{transform:scale(1.04);box-shadow:0 12px 30px rgba(0,113,227,.26)}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg)}.btn:hover::after{animation:sweep .8s ease}
@@ -86,17 +86,17 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 .fl{animation:float 8s ease-in-out infinite}
 .gl{animation:glow 3s ease-in-out infinite}
 @supports (animation-timeline:view()){
-.rv{animation:rise cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 5% cover 34%}
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .zm{animation:zoom cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 50%}
 .lf{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
-.tilt{animation:tilt cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.tilt{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 .hx{animation:heroexit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
 .zo{animation:zoomout cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 60%}
 .px{animation:px linear both;animation-timeline:view()}
 .fill{animation:fillx cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:cover 15% cover 45%}
 [dir=rtl] .fill{animation-name:fillr}
 .slide{animation:slidein cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 25%}
-.pl{animation:phoneL cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 55%}
+.pl{animation:phoneL linear both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
 .stg>*:nth-child(3n+2){animation-range:entry 8% cover 34%}.stg>*:nth-child(3n){animation-range:entry 16% cover 40%}
 .prog{display:block;position:fixed;top:0;left:0;right:0;height:2px;transform-origin:0 50%;background:linear-gradient(90deg,#FF9A62,#F7768E,#60A5FA);z-index:20;border-radius:0 3px 3px 0;animation:grow linear both;animation-timeline:scroll()}}
 @media (prefers-reduced-motion:reduce){.tilt,.hx,.zo,.px,.slide,.pl,.pr,.mq2,.gt,.gb,.mq,.orb,.fl2,.fl3,.dr,.hi,.rv,.zm,.lf,.fl,.gl{animation:none!important}.tr{transition:none}.fill{color:#F5F5F7;background:none}}
