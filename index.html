@@ -56,18 +56,18 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #
 [dir=rtl] .slide{--sx:36px}
 @supports not (animation-timeline:view()){.rv,.zm,.tilt,.slide,.pl,.pr{opacity:0;transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s;filter:blur(8px)}
 .zm{transform:scale(.88)}.tilt{transform:perspective(1400px) rotateX(24deg) scale(.9)}.pl{transform:translateY(100px) rotate(-6deg)}.pr{transform:translateY(160px) rotate(6deg)}.slide{transform:translateX(var(--sx,-50px))}
-[data-in]{opacity:1!important;transform:none!important;filter:none!important}.fill{background:none!important;color:#F5F5F7!important}}
+[data-in]{opacity:1!important;transform:none!important;filter:none!important}}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:56px}
 .navlinks a{transition:color .25s,opacity .25s;opacity:.85}.navlinks a:hover{opacity:1;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .par{translate:calc(var(--mx,0) * -22px) calc(var(--my,0) * -14px);transition:translate .5s cubic-bezier(.2,.7,.2,1)}
 .par2{translate:calc(var(--mx,0) * 34px) calc(var(--my,0) * 24px);transition:translate .6s cubic-bezier(.2,.7,.2,1)}
-.cardh{position:relative;overflow:hidden}.cardh::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,138,61,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}.cardh:hover::before{opacity:1}
+.cardh{position:relative;overflow:clip}.cardh::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,138,61,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}.cardh:hover::before{opacity:1}
 .cardh>*{position:relative}
 .heroimg{-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 74%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 [data-theme=dark] .lightimg{filter:brightness(.8) contrast(.96) saturate(.95);transition:filter .5s}
 h1,h2{font-weight:600!important}
-.panel{margin:16px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(10,12,20,.12)}
+.panel{margin:16px;border-radius:44px;overflow:clip;box-shadow:0 30px 80px rgba(10,12,20,.12)}
 .mqfade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 img{border-radius:inherit}
 .menubtn{display:none}.mpanel{display:none}
@@ -93,7 +93,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 .hx{animation:heroexit linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
 .zo{animation:zoomout cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 60%}
 .px{animation:px linear both;animation-timeline:view()}
-.fill{animation:fillx cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:cover 15% cover 45%}
+.fill{animation:fillx linear both;animation-timeline:view();animation-range:contain 5% contain 55%}
 [dir=rtl] .fill{animation-name:fillr}
 .slide{animation:slidein cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 25%}
 .pl{animation:phoneL linear both;animation-timeline:view();animation-range:entry 0% cover 50%}.pr{animation:phoneR linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
@@ -139,7 +139,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </header>
 
 <!-- HERO -->
-<section id="top" class="tr" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}" style="position: relative; background: {{c.alt}}; padding: 72px 22px 24px; text-align: center; overflow: hidden">
+<section id="top" class="tr" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}" style="position: relative; background: {{c.alt}}; padding: 72px 22px 24px; text-align: center; overflow: clip">
 <span class="orb" style="width: 520px; height: 520px; top: -160px; inset-inline-end: -120px; background: rgba(255,138,61,0.45)"></span>
 <span class="orb" style="width: 460px; height: 460px; top: 260px; inset-inline-start: -160px; background: rgba(41,151,255,0.35); animation-delay: -4s"></span>
 <span class="orb" style="width: 380px; height: 380px; bottom: -120px; inset-inline-end: 20%; background: rgba(255,77,109,0.3); animation-delay: -8s"></span>
@@ -161,7 +161,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </section>
 
 <!-- MARQUEE -->
-<div aria-hidden="true" class="tr mqfade" style="background: {{c.bg}}; color: {{c.text}}; overflow: hidden; padding: 30px 0 14px" dir="ltr">
+<div aria-hidden="true" class="tr mqfade" style="background: {{c.bg}}; color: {{c.text}}; overflow: clip; padding: 30px 0 14px" dir="ltr">
 <div class="mq"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 24px; font-weight: 500; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
 <div class="mq2" style="margin-top: 14px; opacity: .55"><sc-for list="{{marq}}" as="m" hint-placeholder-count="12"><span style="display: flex; align-items: center; gap: 28px; padding: 0 14px; font-size: 18px; font-weight: 500; white-space: nowrap; color: {{c.muted}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{m.c}}"></span>{{m.l}}</span></sc-for></div>
 </div>
@@ -170,7 +170,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <section class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
 <h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; text-align: center; letter-spacing: {{track}}"><span class="fill">{{t.stA}}</span><br><span class="gt">{{t.stB}}</span></h2>
-<div class="zm" style="position: relative; border-radius: 28px; overflow: hidden">
+<div class="zm" style="position: relative; border-radius: 28px; overflow: clip">
 <img class="zo" loading="lazy" decoding="async" src="assets/closeup.jpg" alt="{{t.altClose}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
 <div class="gl" style="position: absolute; bottom: 7%; left: 50%; width: 30%; height: 18%; transform: translateX(-50%); border-radius: 999px; background: rgba(48,209,224,0.18); filter: blur(40px); pointer-events: none"></div>
 </div>
@@ -203,7 +203,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; text-align: center; align-items: center">
 <h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.fieldA}}<br><span style="color: {{c.muted}}">{{t.fieldB}}</span></h2>
 <p class="rv" style="margin: 0; font-size: 21px; color: {{c.muted}}; max-width: 680px">{{t.fieldP}}</p>
-<div class="zm" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden"><img class="px" loading="lazy" decoding="async" src="assets/worker.jpg" alt="{{t.altWorker}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="zm" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: clip"><img class="px" loading="lazy" decoding="async" src="assets/worker.jpg" alt="{{t.altWorker}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 </section>
 
@@ -211,7 +211,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <section id="dashboard" class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; text-align: center">
 <span class="rv" style="color: #FF8A3D; font-size: 19px; font-weight: 600">{{t.dEyebrow}}</span>
-<h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.dA}}<br><span class="gt">{{t.dB}}</span></h2>
+<h2 class="rv" style="margin: 0; font-size: 60px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}"><span class="fill">{{t.dA}}</span><br><span class="gt">{{t.dB}}</span></h2>
 <p class="rv" style="margin: 0; font-size: 21px; color: #A1A1A6; max-width: 700px">{{t.dP}}</p>
 <a class="rv" href="{{dashboardUrl}}" target="_blank" rel="noopener" style="color: #2997FF; font-size: 21px">{{t.dLink}}</a>
 <div class="tilt" dir="{{dir}}" style="width: 100%; background: #0B0B0C; border: 1px solid #2C2C2E; border-radius: 24px; padding: 14px; text-align: start; font-size: 13px; color: #F5F5F7; box-shadow: 0 40px 120px rgba(255,138,61,0.12)">
@@ -246,7 +246,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 </div>
 <div style="flex: 1 1 200px; min-width: 0; background: #161618; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-weight: 600">{{t.db.loc}}</span>
-<div style="position: relative; flex: 1; min-height: 150px; border-radius: 12px; background-color: #0F1A24; background-image: linear-gradient(rgba(10,132,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(10,132,255,0.12) 1px, transparent 1px); background-size: 22px 22px; overflow: hidden">
+<div style="position: relative; flex: 1; min-height: 150px; border-radius: 12px; background-color: #0F1A24; background-image: linear-gradient(rgba(10,132,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(10,132,255,0.12) 1px, transparent 1px); background-size: 22px 22px; overflow: clip">
 <svg viewBox="0 0 200 150" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><path d="M-10 120 C 50 100, 70 60, 120 70 S 180 30, 220 20" fill="none" stroke="#2C4A63" stroke-width="10"/></svg>
 <span class="gl" style="position: absolute; top: 40%; left: 52%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255,138,61,0.3)"></span>
 <span style="position: absolute; top: 40%; left: 52%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #FF8A3D; border: 2px solid #FFFFFF"></span>
@@ -274,9 +274,9 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <p class="rv" style="margin: 0; font-size: 19px; color: {{c.muted}}">{{t.aP}}</p>
 </div>
 <div class="phones" style="flex: 1 1 600px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px; justify-content: center">
-<div class="pl" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25)">
+<div class="pl" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: clip; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25)">
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 12px; font-weight: 600"><span dir="ltr">9:41</span><span style="width: 84px; height: 24px; border-radius: 20px; background: #000"></span><span dir="ltr" style="display: flex; gap: 3px; align-items: center"><span style="width: 18px; height: 9px; border: 1.5px solid {{c.text}}; border-radius: 3px; padding: 1px; display: flex"><span style="width: 80%; background: {{c.text}}; border-radius: 1px"></span></span></span></div>
-<div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12px">
+<div style="flex: 1; min-height: 0; overflow: clip; padding: 8px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center"><div style="display: flex; flex-direction: column"><span style="color: {{c.muted}}; font-size: 11px">{{t.ap.hello}}</span><strong style="font-size: 17px">{{t.ap.worker}}</strong></div><span style="width: 34px; height: 34px; border-radius: 50%; background: #F2711C; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">W</span></div>
 <div style="background: rgba(48,209,88,0.14); border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center"><div style="display: flex; flex-direction: column"><strong style="color: #1F9D4A">{{t.ap.connected}}</strong><span style="color: {{c.muted}}; font-size: 10px">{{t.ap.lastRead}}</span></div><span dir="ltr" style="font-weight: 700; color: #1F9D4A">88%</span></div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -289,9 +289,9 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <sc-for list="{{tabsHome}}" as="b" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: {{b.c}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.i}}"/></svg>{{b.l}}</span></sc-for>
 </div>
 </div>
-<div class="pr" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25); margin-top: 56px">
+<div class="pr" style="width: 280px; flex: none; height: 590px; border-radius: 46px; border: 10px solid #1D1D1F; background: {{c.alt}}; overflow: clip; position: relative; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.25); margin-top: 56px">
 <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 12px; font-weight: 600"><span dir="ltr">9:41</span><span style="width: 84px; height: 24px; border-radius: 20px; background: #000"></span><span dir="ltr" style="display: flex; gap: 3px; align-items: center"><span style="width: 18px; height: 9px; border: 1.5px solid {{c.text}}; border-radius: 3px; padding: 1px; display: flex"><span style="width: 80%; background: {{c.text}}; border-radius: 1px"></span></span></span></div>
-<div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12px">
+<div style="flex: 1; min-height: 0; overflow: clip; padding: 8px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12px">
 <div style="display: flex; background: {{c.card}}; border-radius: 980px; padding: 3px; font-size: 11px"><span style="flex: 1; text-align: center; padding: 5px; border-radius: 980px; background: #FF453A; color: #fff; font-weight: 600">{{t.ap.tabSos}}</span><span style="flex: 1; text-align: center; padding: 5px; color: {{c.muted}}">{{t.ap.tabMsg}}</span></div>
 <div style="background: rgba(255,69,58,0.1); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <div style="position: relative; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center"><span class="gl" style="position: absolute; inset: 0; border-radius: 50%; background: rgba(255,69,58,0.22)"></span><span style="position: relative; width: 58px; height: 58px; border-radius: 50%; background: #FF453A; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center">SOS</span></div>
@@ -326,7 +326,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <section id="specs" class="tr" style="background: {{c.alt}}; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
 <h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.sA}}<br><span style="color: {{c.muted}}">{{t.sB}}</span></h2>
-<div class="zm" style="border-radius: 28px; overflow: hidden"><img class="zo lightimg" loading="lazy" decoding="async" src="assets/exploded.jpg" alt="{{t.altExploded}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
+<div class="zm" style="border-radius: 28px; overflow: clip"><img class="zo lightimg" loading="lazy" decoding="async" src="assets/exploded.jpg" alt="{{t.altExploded}}" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 48px">
 <sc-for list="{{t.specs}}" as="r" hint-placeholder-count="12">
 <div class="slide tr" style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid {{c.line}}; font-size: 17px"><span style="color: {{c.muted}}">{{r.k}}</span><strong style="font-weight: 600">{{r.v}}</strong></div>
@@ -350,7 +350,7 @@ section{padding:72px 18px!important}#top{padding:40px 18px 0!important}
 <!-- INDUSTRIES -->
 <section class="panel" style="background: {{c.panel}}; border: 1px solid {{c.panelLine}}; color: #F5F5F7; padding: 120px 22px">
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; align-items: center; text-align: center">
-<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}">{{t.iA}}</h2>
+<h2 class="rv" style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: {{track}}"><span class="fill">{{t.iA}}</span></h2>
 <p class="rv" style="margin: 0; font-size: 21px; color: #A1A1A6; max-width: 640px">{{t.iP}}</p>
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 17px">
 <sc-for list="{{t.inds}}" as="i" hint-placeholder-count="6"><span style="border: 1px solid #424245; padding: 10px 22px; border-radius: 980px">{{i}}</span></sc-for>
@@ -563,12 +563,27 @@ class Component extends DCLogic {
   watchReveal() {
     try {
       if (window.CSS && CSS.supports('animation-timeline: view()')) return;
+      if (!this.fillOn) {
+        this.fillOn = true;
+        const tick = () => {
+          const vh = window.innerHeight;
+          document.querySelectorAll('.fill').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.45)));
+            const rtl = getComputedStyle(el).direction === 'rtl';
+            el.style.backgroundPosition = (rtl ? p * 100 : 100 - p * 100) + '% 0';
+          });
+        };
+        this.fillTick = () => requestAnimationFrame(tick);
+        window.addEventListener('scroll', this.fillTick, { passive: true }); window.addEventListener('resize', this.fillTick);
+        tick();
+      } else if (this.fillTick) this.fillTick();
       if (!this.io) this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.setAttribute('data-in', ''); this.io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.rv,.zm,.tilt,.slide,.pl,.pr').forEach((el) => { if (!el.hasAttribute('data-in') && !el.__watched) { el.__watched = true; this.io.observe(el); } });
     } catch (e) {}
   }
   componentDidUpdate() { this.watchReveal(); }
-  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this.fillTick) { window.removeEventListener('scroll', this.fillTick); window.removeEventListener('resize', this.fillTick); } }
   renderVals() {
     const s = this.state;
     const lang = s.lang ?? (this.props.startLang ?? 'ar');
